@@ -6,6 +6,8 @@
   <title>Recon is the bug. — Bug Bounty Recon Toolkit</title>
   <meta name="description" content="100 bug bounty recon tools, in the order you actually use them. From an organization name to a prioritized list of findings: scope, subdomains, live hosts, URLs, JavaScript, parameters, and scanning.">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B1014">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
 /** @type {import('tailwindcss').Config} */
@@ -15,39 +17,39 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#FFB2B7',
-        'on-primary': '#67001B',
-        'primary-container': '#FF516A',
-        'on-primary-container': '#45000F',
-        'secondary': '#9DDF2E',
-        'on-secondary': '#213600',
-        'secondary-container': '#2B3D08',
-        'on-secondary-container': '#B2F746',
-        'tertiary': '#64DCA0',
-        'on-tertiary': '#003822',
-        'tertiary-container': '#0B3B28',
-        'on-tertiary-container': '#82F9BA',
+        'primary': '#7DD3FC',
+        'on-primary': '#003547',
+        'primary-container': '#00A6D6',
+        'on-primary-container': '#001E2A',
+        'secondary': '#5EEAD4',
+        'on-secondary': '#003731',
+        'secondary-container': '#123B3A',
+        'on-secondary-container': '#99F6E4',
+        'tertiary': '#A5F3FC',
+        'on-tertiary': '#00363D',
+        'tertiary-container': '#0F3A40',
+        'on-tertiary-container': '#CFFAFE',
         'error': '#FFB4AB',
         'on-error': '#690005',
         'error-container': '#93000A',
         'on-error-container': '#FFDAD6',
-        'background': '#141317',
-        'on-background': '#E6E1E7',
-        'surface': '#141317',
-        'surface-dim': '#0F0E12',
-        'surface-bright': '#3A383D',
-        'surface-container-lowest': '#0F0E12',
-        'surface-container-low': '#1C1B1F',
-        'surface-container': '#201F23',
-        'surface-container-high': '#2B292E',
-        'surface-container-highest': '#363439',
-        'on-surface': '#E6E1E7',
-        'on-surface-variant': '#C9C5CB',
-        'outline': '#938F95',
-        'outline-variant': '#363439',
-        'inverse-surface': '#E6E1E7',
-        'inverse-on-surface': '#1C1B1F',
-        'inverse-primary': '#BC0B3B',
+        'background': '#0B1014',
+        'on-background': '#E1E7EB',
+        'surface': '#0B1014',
+        'surface-dim': '#080D10',
+        'surface-bright': '#2E353A',
+        'surface-container-lowest': '#060A0D',
+        'surface-container-low': '#12181C',
+        'surface-container': '#171D22',
+        'surface-container-high': '#21282D',
+        'surface-container-highest': '#2C343A',
+        'on-surface': '#E1E7EB',
+        'on-surface-variant': '#BFC9D0',
+        'outline': '#89939A',
+        'outline-variant': '#2C353B',
+        'inverse-surface': '#E1E7EB',
+        'inverse-on-surface': '#12181C',
+        'inverse-primary': '#006684',
       },
       borderRadius: {
         'sm': '6px',
@@ -120,9 +122,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
     /* small helpers */
     .tool-card[hidden] { display: none !important; }
-    .stage-btn[aria-pressed="true"] { background: #2B3D08; color: #B2F746; }
-    .stage-btn[aria-pressed="true"] .stage-count { color: #B2F746; }
-    .copy-feedback { color: #9DDF2E !important; }
+    .stage-btn[aria-pressed="true"] { background: #123B3A; color: #99F6E4; }
+    .stage-btn[aria-pressed="true"] .stage-count { color: #99F6E4; }
+    .copy-feedback { color: #5EEAD4 !important; }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
   </style>
 </head>
@@ -145,9 +147,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#scope-rules" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Scope Rules</a>
           <a href="#pipeline" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Pipeline</a>
           <a href="#toolkit" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Toolkit (100)</a>
-          <a href="#scope-rules" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Scope Rules</a>
         </nav>
 
         <div class="flex items-center gap-gutter-md">
@@ -174,7 +176,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
                 <span data-design-text-token="mono-sm" class="font-mono text-mono-sm whitespace-nowrap">the 6-step pipeline</span>
               </span>
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Field manual · Curated by <a class="underline hover:text-primary" href="https://t.me/MAXdeg0" target="_blank" rel="noopener">@MAXdeg0</a></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Field manual · checked 8 Dec 2026</span>
             </div>
 
             <div class="flex flex-col gap-gutter-lg">
@@ -218,8 +220,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- Right Live Workbench Preview Card -->
-          <aside class="lg:col-span-5 rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Right Column: ASCII hero + Workbench -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- ASCII Hero Animation -->
+            <div class="relative rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden min-h-[280px] md:min-h-[340px]">
+              <div class="absolute inset-0 flex items-center justify-between px-gutter-lg py-gutter-md z-10 pointer-events-none">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-secondary animate-pulse" aria-hidden="true"></span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">live recon surface</span>
+                </div>
+                <span class="font-mono text-mono-sm text-primary/80">ascii://scan</span>
+              </div>
+              <canvas id="ascii-hero" class="block w-full h-[280px] md:h-[340px]" aria-label="Animated ASCII recon visualization" role="img"></canvas>
+              <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container-lowest to-transparent pointer-events-none"></div>
+            </div>
+
+          <aside class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
             <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
               <div class="flex items-center gap-gutter-sm min-w-0">
                 <span class="material-symbols-outlined text-secondary text-title-md shrink-0" aria-hidden="true">terminal</span>
@@ -252,6 +268,24 @@ nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
               </button>
             </div>
           </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Rules of the road -->
+      <section id="scope-rules" class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg">
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col md:flex-row items-start justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md max-w-prose">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Rules of the road</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Stay in scope.</h2>
+            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant text-pretty">
+              Read the program policy first, respect rate limits and out-of-scope lists, and never test a host you aren't authorised to. Stars and last-commit dates were read from GitHub on 8 Dec 2026; they change.
+            </p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">recon is the bug.</span>
+          </div>
+          <div class="shrink-0 w-16 h-16 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">verified_user</span>
+          </div>
         </div>
       </section>
 
@@ -470,22 +504,6 @@ nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
         </div>
       </section>
 
-      <!-- Section 3: Rules of the road -->
-      <section id="scope-rules" class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg">
-        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col md:flex-row items-start justify-between gap-gutter-xl">
-          <div class="flex flex-col gap-gutter-md max-w-prose">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Rules of the road</span>
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Stay in scope.</h2>
-            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant text-pretty">
-              Read the program policy first, respect rate limits and out-of-scope lists, and never test a host you aren't authorised to. Stars and last-commit dates were read from GitHub on 8 Dec 2026; they change.
-            </p>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">recon is the bug.</span>
-          </div>
-          <div class="shrink-0 w-16 h-16 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
-            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">verified_user</span>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- Footer -->
@@ -494,19 +512,76 @@ nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
         <div class="flex flex-col gap-gutter-xs">
           <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">recon is the bug.</span>
           <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
-            Curated by <a class="text-on-surface underline hover:text-primary" href="https://t.me/MAXdeg0" target="_blank" rel="noopener">@MAXdeg0</a>. More drops on Telegram and YouTube. Agent-readable list: <a class="font-mono text-mono-sm text-primary underline hover:text-primary-container" href="llms.txt">llms.txt</a>.
+            Built by <a class="text-on-surface underline hover:text-primary" href="https://github.com/neteumbra" target="_blank" rel="noopener">@neteumbra</a>. Agent-readable list: <a class="font-mono text-mono-sm text-primary underline hover:text-primary-container" href="llms.txt">llms.txt</a>.
           </p>
         </div>
         <div class="flex items-center gap-gutter-xl flex-wrap">
-          <a href="https://t.me/MAXdeg0" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Telegram</a>
-          <a href="https://www.youtube.com/@MAXdeg0" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">YouTube</a>
-          <a href="https://t.me/MAXdeg0" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Follow</a>
+          <a href="https://github.com/neteumbra" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">GitHub</a>
+          <button type="button" id="open-follow-modal" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Follow</button>
         </div>
       </div>
     </footer>
   </div>
 
+
+  <!-- Follow modal -->
+  <div id="follow-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="follow-modal-backdrop" class="absolute inset-0 bg-surface-dim/80 backdrop-blur-sm"></div>
+    <div class="relative min-h-full flex items-center justify-center p-gutter-lg">
+      <div role="dialog" aria-modal="true" aria-labelledby="gh-modal-title" class="w-full max-w-md rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm whitespace-nowrap">GitHub · Open Source</span>
+          </span>
+          <button type="button" id="close-follow-modal" aria-label="Close modal" class="inline-flex items-center justify-center p-gutter-sm rounded-md bg-surface-container-high text-on-surface-variant border border-outline-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="https://github.com/neteumbra" target="_blank" rel="noopener" class="shrink-0">
+            <img src="https://github.com/neteumbra.png" alt="neteumbra GitHub avatar" width="64" height="64" class="w-16 h-16 rounded-lg border border-outline-variant object-cover bg-surface-container-lowest">
+          </a>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 id="gh-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Follow @neteumbra</h2>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary truncate">github.com/neteumbra</p>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+          Follow on GitHub for recon pipelines, tooling drops, and field-manual updates.
+        </p>
+
+        <div class="grid grid-cols-3 gap-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">100</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">tools</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-tertiary tabular-nums">78</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">open source</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums">71</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">commands</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <a href="https://github.com/neteumbra" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Follow on GitHub</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          </a>
+          <button type="button" id="dismiss-follow-modal" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Maybe later</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="toast" class="fixed left-1/2 bottom-6 -translate-x-1/2 translate-y-2 opacity-0 pointer-events-none z-50 px-gutter-lg py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-mono text-mono-sm shadow-lg transition-all duration-200" role="status" aria-live="polite"></div>
+  <script src="ascii-hero-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

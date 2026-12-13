@@ -7,7 +7,7 @@ Static, self-contained page that collects **100 bug bounty recon tools** in the 
 - Copy-ready commands, stage filter + search, live target substitution
 - Dark recon UI (Tailwind CDN + Google Fonts), no build step
 
-Curated by [@MAXdeg0](https://t.me/MAXdeg0). Field manual checked 8 Dec 2026.
+Field manual checked 8 Dec 2026.
 
 ## Use
 
@@ -27,4 +27,4 @@ xdg-open index.html
 
 ## License
 
-Content curated by @MAXdeg0. This repo packages the content as a static reference page.
+This repo packages the content as a static reference page.

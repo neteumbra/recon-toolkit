@@ -1,5 +1,5 @@
 /* Recon is the bug — toolkit data + rendering
- * Content curated by @MAXdeg0. Field manual checked 8 Dec 2026.
+ * Field manual checked 8 Dec 2026.
  */
 
 const PIPELINE = [
@@ -616,13 +616,345 @@ function wireSearch() {
   });
 }
 
+/* ---------- follow modal ---------- */
+function wireFollowModal() {
+  const modal = document.getElementById('follow-modal');
+  const openBtn = document.getElementById('open-follow-modal');
+  const closeBtn = document.getElementById('close-follow-modal');
+  const dismissBtn = document.getElementById('dismiss-follow-modal');
+  const backdrop = document.getElementById('follow-modal-backdrop');
+  if (!modal) return;
+
+  function open() {
+    modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    modal.classList.add('hidden');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (openBtn) openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (dismissBtn) dismissBtn.addEventListener('click', close);
+  if (backdrop) backdrop.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+  });
+}
+
 /* ---------- init ---------- */
+
+/* ---------- ascii hero animation (from source video) ---------- */
+async function initAsciiHero() {
+  const canvas = document.getElementById('ascii-hero');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  if (typeof ASCII_HERO_B64 === 'undefined' || typeof ASCII_HERO_META === 'undefined') return;
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  async function gunzip(bytes) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('DecompressionStream not supported');
+    }
+    const ds = new DecompressionStream('gzip');
+    const stream = new Blob([bytes]).stream().pipeThrough(ds);
+    const ab = await new Response(stream).arrayBuffer();
+    return new TextDecoder().decode(ab);
+  }
+
+  let frames = [];
+  try {
+    const bytes = b64ToBytes(ASCII_HERO_B64);
+    const text = await gunzip(bytes);
+    frames = text.split('\n---FRAME---\n');
+  } catch (err) {
+    // fallback: show nothing animated, just a static label
+    ctx.fillStyle = '#060A0D';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#7DD3FC';
+    ctx.font = '14px "IBM Plex Mono", monospace';
+    ctx.fillText('[ascii feed unavailable]', 20, 40);
+    return;
+  }
+
+  const meta = ASCII_HERO_META;
+  const cols = meta.cols || 96;
+  const rows = meta.rows || 36;
+  const fps = meta.fps || 12;
+
+  let W = 0, H = 0, dpr = 1, fontSize = 10, offX = 0, offY = 0;
+  let idx = 0;
+  let raf = 0;
+  let running = false;
+  let last = 0;
+  const interval = 1000 / fps;
+
+  function resize() {
+    dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    const rect = canvas.getBoundingClientRect();
+    W = Math.floor(rect.width);
+    H = Math.floor(rect.height);
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // fit the grid into the canvas
+    const charW = (W - 16) / cols;
+    fontSize = Math.max(7, Math.min(14, charW / 0.62));
+    const lineH = fontSize * 1.05;
+    const gridW = cols * fontSize * 0.62;
+    const gridH = rows * lineH;
+    offX = Math.max(8, (W - gridW) / 2);
+    offY = Math.max(8, (H - gridH) / 2);
+  }
+
+  function drawFrame(frameText) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#060A0D';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.font = `${fontSize}px "IBM Plex Mono", monospace`;
+    ctx.textBaseline = 'top';
+
+    const lines = frameText.split('\n');
+    const lineH = fontSize * 1.05;
+    const charW = fontSize * 0.62;
+
+    for (let r = 0; r < lines.length; r++) {
+      const line = lines[r];
+      for (let c = 0; c < line.length; c++) {
+        const ch = line[c];
+        if (ch === ' ') continue;
+        // color by density
+        if (ch === '@' || ch === '%' || ch === '#') ctx.fillStyle = 'rgba(165, 243, 252, 0.95)';
+        else if (ch === '*' || ch === '+' || ch === '=') ctx.fillStyle = 'rgba(125, 211, 252, 0.88)';
+        else if (ch === '-' || ch === ':') ctx.fillStyle = 'rgba(94, 234, 212, 0.78)';
+        else if (ch === '.' ) ctx.fillStyle = 'rgba(94, 234, 212, 0.55)';
+        else ctx.fillStyle = 'rgba(125, 211, 252, 0.35)';
+        ctx.fillText(ch, offX + c * charW, offY + r * lineH);
+      }
+    }
+
+    // scanlines
+    ctx.fillStyle = 'rgba(125, 211, 252, 0.025)';
+    for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
+
+    // vignette
+    const grad = ctx.createRadialGradient(W*0.5, H*0.45, Math.min(W,H)*0.15, W*0.5, H*0.5, Math.max(W,H)*0.7);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.45)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function tick(ts) {
+    if (!running) return;
+    if (!last) last = ts;
+    const delta = ts - last;
+    if (delta >= interval) {
+      last = ts - (delta % interval);
+      drawFrame(frames[idx]);
+      idx = (idx + 1) % frames.length;
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (running || frames.length === 0) return;
+    running = true;
+    last = 0;
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+
+  resize();
+  drawFrame(frames[0]);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduce.matches) start();
+  reduce.addEventListener?.('change', (e) => {
+    if (e.matches) { stop(); drawFrame(frames[0]); }
+    else start();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { if (!reduce.matches) start(); }
+        else stop();
+      });
+    }, { threshold: 0.05 });
+    io.observe(canvas);
+  }
+
+  let rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { resize(); drawFrame(frames[idx % frames.length]); }, 120);
+  });
+}
+
+/* ---------- init ---------- */
+
+/* ---------- ascii hero animation ---------- */
+function initAsciiHero() {
+  const canvas = document.getElementById('ascii-hero');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const chars = '.,-~:;=!*#$@';
+  let W = 0, H = 0, dpr = 1, fontSize = 12, cols = 0, rows = 0;
+  let A = 0, B = 0;
+  let raf = 0;
+  let running = false;
+
+  function resize() {
+    dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    const rect = canvas.getBoundingClientRect();
+    W = Math.floor(rect.width);
+    H = Math.floor(rect.height);
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fontSize = W < 480 ? 10 : 12;
+    cols = Math.floor(W / (fontSize * 0.62));
+    rows = Math.floor(H / (fontSize * 1.05));
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    // subtle vignette background
+    ctx.fillStyle = '#060A0D';
+    ctx.fillRect(0, 0, W, H);
+
+    const zbuf = new Array(cols * rows).fill(0);
+    const out = new Array(cols * rows).fill(' ');
+    const lum = new Array(cols * rows).fill(0);
+
+    const R1 = 1;
+    const R2 = 2;
+    const K2 = 5;
+    const K1 = Math.min(W, H) * 0.35 * (fontSize / 12) / 1.8;
+    const K1b = K1 * 0.9;
+
+    for (let theta = 0; theta < 6.283; theta += 0.07) {
+      const ct = Math.cos(theta), st = Math.sin(theta);
+      for (let phi = 0; phi < 6.283; phi += 0.02) {
+        const cp = Math.cos(phi), sp = Math.sin(phi);
+        const ox = R2 + R1 * ct;
+        const oy = R1 * st;
+
+        const x = ox * (Math.cos(B) * cp + Math.sin(A) * Math.sin(B) * sp) - oy * Math.cos(A) * Math.sin(B);
+        const y = ox * (Math.sin(B) * cp - Math.sin(A) * Math.cos(B) * sp) + oy * Math.cos(A) * Math.cos(B);
+        const z = K2 + Math.cos(A) * ox * sp + oy * Math.sin(A);
+        const ooz = 1 / z;
+
+        const xp = Math.floor(cols / 2 + K1 * ooz * x);
+        const yp = Math.floor(rows / 2 - K1b * ooz * y);
+
+        const L = cp * ct * Math.sin(B) - Math.cos(A) * ct * sp - Math.sin(A) * st + Math.cos(B) * (Math.cos(A) * st - ct * Math.sin(A) * sp);
+        if (L > 0 && xp >= 0 && xp < cols && yp >= 0 && yp < rows) {
+          const idx = xp + yp * cols;
+          if (ooz > zbuf[idx]) {
+            zbuf[idx] = ooz;
+            const li = Math.min(chars.length - 1, Math.floor(L * 8));
+            out[idx] = chars[li];
+            lum[idx] = L;
+          }
+        }
+      }
+    }
+
+    ctx.font = `${fontSize}px "IBM Plex Mono", monospace`;
+    ctx.textBaseline = 'top';
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const idx = c + r * cols;
+        const ch = out[idx];
+        if (ch === ' ') continue;
+        const l = lum[idx];
+        const alpha = 0.25 + Math.min(0.75, l * 0.6);
+        // cyan gradient by luminance
+        if (l > 1.0) ctx.fillStyle = `rgba(165, 243, 252, ${alpha})`;
+        else if (l > 0.6) ctx.fillStyle = `rgba(125, 211, 252, ${alpha})`;
+        else ctx.fillStyle = `rgba(94, 234, 212, ${alpha * 0.85})`;
+        ctx.fillText(ch, c * fontSize * 0.62, r * fontSize * 1.05);
+      }
+    }
+
+    // overlay scanline hint
+    ctx.fillStyle = 'rgba(125, 211, 252, 0.03)';
+    for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
+
+    A += 0.018;
+    B += 0.008;
+  }
+
+  function loop() {
+    if (!running) return;
+    frame();
+    raf = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    raf = requestAnimationFrame(loop);
+  }
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+
+  resize();
+  frame(); // draw one static frame
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduce.matches) start();
+
+  reduce.addEventListener?.('change', (e) => {
+    if (e.matches) { stop(); frame(); }
+    else start();
+  });
+
+  // pause when offscreen
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { if (!reduce.matches) start(); }
+        else stop();
+      });
+    }, { threshold: 0.05 });
+    io.observe(canvas);
+  }
+
+  let rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { resize(); frame(); }, 120);
+  });
+}
 function init() {
   renderStageNav();
   renderTools();
   wirePipeline();
   wireTarget();
   wireSearch();
+  wireFollowModal();
+  initAsciiHero();
   // initial target sync (in case browser restored value)
   const input = $('#target-input');
   if (input && input.value && input.value !== 'target.com') updateTarget(input.value);
