@@ -1,0 +1,43 @@
+# Recon is the bug — 100 bug bounty recon tools
+
+> Curated by @MAXdeg0. Field manual checked 8 Dec 2026.
+> Source page recreated as a static site. 100 tools, 16 stages, 71 commands, 78 open source.
+
+## The 6-step pipeline
+
+1. Scope: `asnmap -org 'Target Inc' -silent | anew ranges.txt`
+2. Subdomains: `subfinder -d target.com -all -silent | anew subs.txt`
+3. Resolve: `puredns resolve subs.txt -r resolvers.txt -w resolved.txt`
+4. Probe: `httpx -l resolved.txt -sc -title -td -o live.txt`
+5. Crawl: `katana -list live.txt -jc -silent | anew urls.txt && gau --subs target.com | anew urls.txt`
+6. Scan: `nuclei -l live.txt -s medium,high,critical -o findings.txt`
+
+Note: target.com is a placeholder. Only test assets listed in a program's written scope.
+
+## Categories (16)
+
+1. Scope & assets (7): bgp.he.net, asnmap, mapcidr, Metabigor, tlsx, cdncheck, bounty-targets-data
+2. Subdomains (8): subfinder, Amass, assetfinder, Findomain, Chaos, crt.sh, github-subdomains, alterx
+3. DNS resolve & brute (6): puredns, dnsx, shuffledns, massdns, trickest/resolvers, dnsvalidator
+4. HTTP probing (4): httpx, gowitness, EyeWitness, wafw00f
+5. Port scanning (5): naabu, Nmap, masscan, RustScan, smap
+6. Crawling & URLs (10): katana, gau, waybackurls, waymore, hakrawler, GoSpider, urlfinder, uro, unfurl, gf
+7. JS & secrets (6): LinkFinder, SecretFinder, jsluice, xnLinkFinder, subjs, sourcemapper
+8. Parameters (4): Arjun, ParamSpider, x8, Param Miner
+9. Content & fuzzing (8): ffuf, feroxbuster, dirsearch, gobuster, Kiterunner, Burp Suite, Caido, ZAP
+10. Vuln scanning (7): nuclei, nuclei-templates, Dalfox, sqlmap, subzy, can-i-take-over-xyz, interactsh
+11. Cloud & buckets (3): cloud_enum, S3Scanner, GrayHatWarfare
+12. GitHub & code leaks (4): TruffleHog, Gitleaks, GitHub code search, git-hound
+13. Search engines (8): Shodan, Censys, FOFA, ZoomEye, Netlas, LeakIX, urlscan.io, uncover
+14. Automation (7): reconFTW, BBOT, Osmedeus, Axiom, anew, notify, pdtm
+15. Wordlists & payloads (5): SecLists, Assetnote Wordlists, OneListForAll, n0kovo_subdomains, PayloadsAllTheThings
+16. Programs & learning (8): HackerOne, Bugcrowd, Intigriti, YesWeHack, PortSwigger Web Security Academy, Pentester Land writeups, Resources for beginner hunters, HowToHunt
+
+## Rules of the road
+
+Stay in scope. Read the program policy first, respect rate limits and out-of-scope lists, and never test a host you aren't authorised to.
+
+## Links
+
+- Curator: https://t.me/MAXdeg0
+- YouTube: https://www.youtube.com/@MAXdeg0
