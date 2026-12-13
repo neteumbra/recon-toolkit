@@ -1,133 +1,512 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recon is the bug — 100 bug bounty recon tools</title>
-  <meta name="description" content="100 bug bounty recon tools, in the order you actually use them. From an org name to a list of findings: scope, subdomains, live hosts, URLs, JavaScript, parameters, scanning.">
-  <meta name="color-scheme" content="dark light">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recon is the bug. — Bug Bounty Recon Toolkit</title>
+  <meta name="description" content="100 bug bounty recon tools, in the order you actually use them. From an organization name to a prioritized list of findings: scope, subdomains, live hosts, URLs, JavaScript, parameters, and scanning.">
+  <meta name="color-scheme" content="dark">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB2B7',
+        'on-primary': '#67001B',
+        'primary-container': '#FF516A',
+        'on-primary-container': '#45000F',
+        'secondary': '#9DDF2E',
+        'on-secondary': '#213600',
+        'secondary-container': '#2B3D08',
+        'on-secondary-container': '#B2F746',
+        'tertiary': '#64DCA0',
+        'on-tertiary': '#003822',
+        'tertiary-container': '#0B3B28',
+        'on-tertiary-container': '#82F9BA',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#141317',
+        'on-background': '#E6E1E7',
+        'surface': '#141317',
+        'surface-dim': '#0F0E12',
+        'surface-bright': '#3A383D',
+        'surface-container-lowest': '#0F0E12',
+        'surface-container-low': '#1C1B1F',
+        'surface-container': '#201F23',
+        'surface-container-high': '#2B292E',
+        'surface-container-highest': '#363439',
+        'on-surface': '#E6E1E7',
+        'on-surface-variant': '#C9C5CB',
+        'outline': '#938F95',
+        'outline-variant': '#363439',
+        'inverse-surface': '#E6E1E7',
+        'inverse-on-surface': '#1C1B1F',
+        'inverse-primary': '#BC0B3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '32px',
+        'section-lg': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+    /* small helpers */
+    .tool-card[hidden] { display: none !important; }
+    .stage-btn[aria-pressed="true"] { background: #2B3D08; color: #B2F746; }
+    .stage-btn[aria-pressed="true"] .stage-count { color: #B2F746; }
+    .copy-feedback { color: #9DDF2E !important; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
 </head>
-<body>
-  <div class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="brand">
-        <span class="brand-path">bugbounty/</span><span class="brand-name">recon toolkit</span>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <a href="#top" class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change min-w-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-container-high border border-outline-variant text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">recon is the bug.</span>
+          </a>
+          <span class="hidden xl:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-mono text-mono-sm whitespace-nowrap" data-design-text-token="mono-sm">
+            checked 8 Dec 2026
+          </span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#pipeline" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Pipeline</a>
+          <a href="#toolkit" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Toolkit (100)</a>
+          <a href="#scope-rules" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Scope Rules</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <label for="target-input" class="hidden sm:flex items-center gap-gutter-xs rounded-md bg-surface-container border border-outline-variant px-gutter-md py-gutter-xs focus-within:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">target:</span>
+            <input id="target-input" type="text" value="target.com" aria-label="Target domain variable" class="w-28 lg:w-32 bg-transparent border-0 p-0 font-mono text-mono-sm text-secondary focus:ring-0">
+          </label>
+          <a href="#toolkit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Open toolkit</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
       </div>
-      <div class="topbar-right">
-        <a class="tg-pill" href="https://t.me/MAXdeg0" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M22 3L2 11l7.5 2.5L12 21l3-4 5 3zM9.5 13.5L19 6l-7 9 1 3-3.5-4.5z"/></svg>
-          <span>@MAXdeg0</span>
-        </a>
-        <span class="meta-stamp">Field manual · checked 8 Dec 2026</span>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero + Live Workbench -->
+      <section class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container whitespace-nowrap shrink-0">
+                <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm whitespace-nowrap">the 6-step pipeline</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Field manual · Curated by <a class="underline hover:text-primary" href="https://t.me/MAXdeg0" target="_blank" rel="noopener">@MAXdeg0</a></span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-lg">
+              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                Recon is the bug<span class="text-primary">.</span>
+              </h1>
+              <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                100 bug bounty recon tools, in the order you actually use them. From an organization name to a prioritized list of findings: scope, subdomains, live hosts, URLs, JavaScript, parameters, and scanning. Every link opened and verified, 71 commands ready to paste.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <a href="#toolkit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Open the toolkit</span>
+              </a>
+              <a href="#pipeline" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">View 6-line pipeline</span>
+              </a>
+            </div>
+
+            <!-- 4 KPI Stats Strip -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-lg pt-gutter-lg border-t border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface tabular-nums">100</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">verified tools</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface tabular-nums">16</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">recon stages</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-primary tabular-nums">71</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">ready commands</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-tertiary tabular-nums">78</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">open source</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Workbench Preview Card -->
+          <aside class="lg:col-span-5 rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-secondary text-title-md shrink-0" aria-hidden="true">terminal</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface truncate">~/recon/<span class="js-target-domain text-secondary">target.com</span></span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant font-mono text-mono-sm whitespace-nowrap" data-design-text-token="mono-sm">candidate</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm whitespace-nowrap" data-design-text-token="mono-sm">live target</span>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-outline">Active 6-step chain preview</span>
+                <span id="hero-step-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">6 / 6 enabled</span>
+              </div>
+              <pre id="hero-script-preview" class="font-mono text-mono-sm text-on-surface overflow-x-auto leading-relaxed whitespace-pre-wrap">asnmap -org 'Target Inc' -silent | anew ranges.txt
+subfinder -d target.com -all -silent | anew subs.txt
+puredns resolve subs.txt -r resolvers.txt -w resolved.txt
+httpx -l resolved.txt -sc -title -td -o live.txt
+katana -list live.txt -jc -silent | anew urls.txt
+nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Edit target domain above to update all snippets.</span>
+              <button type="button" id="copy-hero-script" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Copy chain</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 1: Interactive 6-Step Pipeline -->
+      <section id="pipeline" class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-xl mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Start here · Interactive pipeline builder</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">The pipeline, in six lines.</h2>
+            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant max-w-prose">
+              The core chain most hunters run on a fresh program. Each step feeds the next file. Toggle steps to customize your bash script.
+            </p>
+          </div>
+          <button type="button" id="copy-all-pipeline" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Copy all 6 steps</span>
+          </button>
+        </div>
+
+        <div class="rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+          <!-- Pipeline Terminal Header -->
+          <div class="bg-surface-container-high px-gutter-lg md:px-gutter-xl py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md shrink-0" aria-hidden="true">folder_open</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">$ ~/recon/<span class="js-target-domain text-secondary">target.com</span></span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Pipe outputs step-by-step</span>
+          </div>
+
+          <!-- 6 Pipeline Steps -->
+          <div class="divide-y divide-outline-variant" id="pipeline-steps-list">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="1">
+              <div class="lg:col-span-3 flex items-start gap-gutter-md">
+                <input type="checkbox" checked aria-label="Include step 01 Scope" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">01</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Scope</h3>
+                  </div>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Expand the program's roots into everything they own.</p>
+                </div>
+              </div>
+              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
+                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ asnmap -org 'Target Inc' -silent | anew ranges.txt">$ asnmap -org 'Target Inc' -silent | anew ranges.txt</code>
+                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="2">
+              <div class="lg:col-span-3 flex items-start gap-gutter-md">
+                <input type="checkbox" checked aria-label="Include step 02 Subdomains" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">02</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Subdomains</h3>
+                  </div>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Every passive source at once.</p>
+                </div>
+              </div>
+              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
+                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ subfinder -d {{TARGET}} -all -silent | anew subs.txt">$ subfinder -d target.com -all -silent | anew subs.txt</code>
+                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="3">
+              <div class="lg:col-span-3 flex items-start gap-gutter-md">
+                <input type="checkbox" checked aria-label="Include step 03 Resolve" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">03</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Resolve</h3>
+                  </div>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Keep only names that resolve, wildcards filtered.</p>
+                </div>
+              </div>
+              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
+                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ puredns resolve subs.txt -r resolvers.txt -w resolved.txt">$ puredns resolve subs.txt -r resolvers.txt -w resolved.txt</code>
+                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="4">
+              <div class="lg:col-span-3 flex items-start gap-gutter-md">
+                <input type="checkbox" checked aria-label="Include step 04 Probe" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">04</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Probe</h3>
+                  </div>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Live web servers with status, title and tech.</p>
+                </div>
+              </div>
+              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
+                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ httpx -l resolved.txt -sc -title -td -o live.txt">$ httpx -l resolved.txt -sc -title -td -o live.txt</code>
+                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="5">
+              <div class="lg:col-span-3 flex items-start gap-gutter-md">
+                <input type="checkbox" checked aria-label="Include step 05 Crawl" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">05</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Crawl</h3>
+                  </div>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Live crawl plus archived URLs, deduplicated.</p>
+                </div>
+              </div>
+              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
+                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ katana -list live.txt -jc -silent | anew urls.txt &amp;&amp; gau --subs {{TARGET}} | anew urls.txt">$ katana -list live.txt -jc -silent | anew urls.txt &amp;&amp; gau --subs target.com | anew urls.txt</code>
+                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="6">
+              <div class="lg:col-span-3 flex items-start gap-gutter-md">
+                <input type="checkbox" checked aria-label="Include step 06 Scan" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">06</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Scan</h3>
+                  </div>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Templates for the quick wins.</p>
+                </div>
+              </div>
+              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
+                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ nuclei -l live.txt -s medium,high,critical -o findings.txt">$ nuclei -l live.txt -s medium,high,critical -o findings.txt</code>
+                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scope Notice Footer -->
+          <div class="bg-surface-container-low px-gutter-lg md:px-gutter-xl py-gutter-md border-t border-outline-variant flex items-start sm:items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">warning</span>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+              <code class="font-mono text-mono-sm px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-secondary js-target-domain">target.com</code> is a placeholder. Only point these at assets listed in a program&#39;s written scope.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: The Toolkit -->
+      <section id="toolkit" class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg border-b border-outline-variant">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-xl mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">/ All 100 tools</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">The toolkit</h2>
+          </div>
+
+          <!-- Searchbar -->
+          <form role="search" class="w-full md:w-96 flex items-center gap-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm focus-within:border-primary transition-colors duration-state-change" onsubmit="return false;">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">search</span>
+            <input id="toolkit-search" type="search" aria-label="Filter toolkit" placeholder="Search tools, commands, or stages..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+            <span id="visible-count-pill" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums shrink-0">100 / 100</span>
+          </form>
+        </div>
+
+        <!-- Mobile/Tablet stage chips -->
+        <div id="stage-chips" class="lg:hidden flex items-center gap-gutter-sm overflow-x-auto pb-gutter-sm mb-gutter-lg -mx-gutter-lg px-gutter-lg md:-mx-gutter-xl md:px-gutter-xl">
+          <!-- rendered by JS -->
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Sticky Stage Rail (desktop) -->
+          <aside class="hidden lg:flex lg:col-span-4 rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex-col gap-gutter-xs lg:sticky lg:top-20">
+            <div class="px-gutter-sm pb-gutter-sm mb-gutter-xs border-b border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">16 Recon Stages</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">100 total</span>
+            </div>
+            <div id="stage-rail" class="flex flex-col gap-gutter-xs">
+              <!-- rendered by JS -->
+            </div>
+          </aside>
+
+          <!-- Right Main Tool Cards Area -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg min-w-0">
+            <!-- Active Stage Banner -->
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-wrap items-start md:items-center justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span id="stage-index-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">ALL STAGES</span>
+                  <h3 id="stage-title-label" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">All tools</h3>
+                </div>
+                <p id="stage-desc-label" data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Browse the full toolkit across all 16 recon stages.</p>
+              </div>
+              <span id="stage-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant tabular-nums whitespace-nowrap">100 tools</span>
+            </div>
+
+            <!-- Tool Cards List -->
+            <div id="tool-cards-container" class="flex flex-col gap-gutter-lg">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Rules of the road -->
+      <section id="scope-rules" class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg">
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col md:flex-row items-start justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md max-w-prose">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Rules of the road</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Stay in scope.</h2>
+            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant text-pretty">
+              Read the program policy first, respect rate limits and out-of-scope lists, and never test a host you aren't authorised to. Stars and last-commit dates were read from GitHub on 8 Dec 2026; they change.
+            </p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">recon is the bug.</span>
+          </div>
+          <div class="shrink-0 w-16 h-16 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">verified_user</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">recon is the bug.</span>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+            Curated by <a class="text-on-surface underline hover:text-primary" href="https://t.me/MAXdeg0" target="_blank" rel="noopener">@MAXdeg0</a>. More drops on Telegram and YouTube. Agent-readable list: <a class="font-mono text-mono-sm text-primary underline hover:text-primary-container" href="llms.txt">llms.txt</a>.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-xl flex-wrap">
+          <a href="https://t.me/MAXdeg0" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Telegram</a>
+          <a href="https://www.youtube.com/@MAXdeg0" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">YouTube</a>
+          <a href="https://t.me/MAXdeg0" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Follow</a>
+        </div>
       </div>
-    </div>
+    </footer>
   </div>
 
-  <header class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow">The 6-step pipeline</p>
-      <h1>Recon is the bug<span class="dot">.</span></h1>
-      <p class="lede">100 bug bounty recon tools, in the order you actually use them.</p>
-      <p class="lede-sub">From an org name to a list of findings: scope, subdomains, live hosts, URLs, JavaScript, parameters, scanning. Every link opened and checked, 71 commands ready to paste.</p>
-      <a class="cta" href="#pipeline">
-        <span>Open the toolkit</span>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14m0 0l-5-5m5 5l5-5"/></svg>
-      </a>
-
-      <div class="stats">
-        <div class="stat"><span class="stat-n">100</span><span class="stat-l">tools</span></div>
-        <div class="stat"><span class="stat-n">16</span><span class="stat-l">stages</span></div>
-        <div class="stat"><span class="stat-n">71</span><span class="stat-l">commands</span></div>
-        <div class="stat"><span class="stat-n">78</span><span class="stat-l">open source</span></div>
-      </div>
-
-      <div class="legend">
-        <span class="pill pill-candidate">candidate</span>
-        <span class="pill pill-dropped">dropped</span>
-        <span class="pill pill-live">live target</span>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="section" id="pipeline">
-      <div class="wrap">
-        <p class="section-kicker">Start here</p>
-        <h2 class="section-title">The pipeline, in six lines.</h2>
-        <p class="section-desc">The core chain most hunters run on a fresh program. Each step feeds the next file. Swap in any tool from the list below.</p>
-
-        <div class="pipeline-head">
-          <div class="pipeline-path">
-            <span class="path-label">~/recon/target.com</span>
-            <button class="copy-btn copy-all" id="copy-all" type="button" title="Copy all commands">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>copy all</span>
-            </button>
-          </div>
-        </div>
-
-        <ol class="pipeline" id="pipeline-list">
-          <!-- rendered by app.js -->
-        </ol>
-
-        <p class="note"><span class="note-bang">!</span> <code>target.com</code> is a placeholder. Only point these at assets listed in a program's written scope.</p>
-      </div>
-    </section>
-
-    <section class="section section-tools" id="tools">
-      <div class="wrap">
-        <div class="tools-head">
-          <div>
-            <p class="section-kicker">/ All 100</p>
-            <h2 class="section-title">The toolkit</h2>
-          </div>
-          <div class="tools-count"><span id="visible-count">100</span> / 100</div>
-        </div>
-
-        <div class="filter-bar" id="filter-bar" aria-label="Filter by category">
-          <button class="filter-chip active" data-filter="all" type="button">All <span class="chip-n">100</span></button>
-          <!-- chips rendered by app.js -->
-        </div>
-
-        <div class="categories" id="categories">
-          <!-- rendered by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-rules" id="rules">
-      <div class="wrap rules-wrap">
-        <p class="section-kicker">Rules of the road</p>
-        <h2 class="section-title">Stay in scope.</h2>
-        <p class="rules-text">Read the program policy first, respect rate limits and out-of-scope lists, and never test a host you aren't authorised to. Stars and last-commit dates were read from GitHub on 8 Dec 2026; they change.</p>
-        <p class="rules-tag">recon is the bug.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div class="footer-left">
-        <p class="footer-brand">recon is the bug.</p>
-        <p class="footer-by">Curated by <a href="https://t.me/MAXdeg0" target="_blank" rel="noopener">@MAXdeg0</a>. More drops on Telegram and YouTube. Agent-readable list: <a href="llms.txt">llms.txt</a>.</p>
-      </div>
-      <div class="footer-links">
-        <a class="footer-link" href="https://t.me/MAXdeg0" target="_blank" rel="noopener">Telegram</a>
-        <a class="footer-link" href="https://www.youtube.com/@MAXdeg0" target="_blank" rel="noopener">YouTube</a>
-        <a class="footer-link" href="https://t.me/MAXdeg0" target="_blank" rel="noopener">Follow</a>
-      </div>
-    </div>
-  </footer>
-
-  <button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5m0 0l-5 5m5-5l5 5"/></svg>
-  </button>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="fixed left-1/2 bottom-6 -translate-x-1/2 translate-y-2 opacity-0 pointer-events-none z-50 px-gutter-lg py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-mono text-mono-sm shadow-lg transition-all duration-200" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>

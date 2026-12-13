@@ -4,17 +4,20 @@ Static, self-contained page that collects **100 bug bounty recon tools** in the 
 
 - 100 tools · 16 stages · 71 commands · 78 open source
 - 6-step pipeline (scope → subdomains → resolve → probe → crawl → scan)
-- Copy-ready commands, category filters, no build step
+- Copy-ready commands, stage filter + search, live target substitution
+- Dark recon UI (Tailwind CDN + Google Fonts), no build step
 
 Curated by [@MAXdeg0](https://t.me/MAXdeg0). Field manual checked 8 Dec 2026.
 
 ## Use
 
-Open `index.html` in a browser. No dependencies, no build.
+Open `index.html` in a browser. No build.
 
 ```sh
 xdg-open index.html
 ```
+
+> Note: the page loads Tailwind CDN, Google Fonts and Material Symbols from the web for styling. The content and interactions work from the local files.
 
 ## Notes
 

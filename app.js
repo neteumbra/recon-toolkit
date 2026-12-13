@@ -285,13 +285,9 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
-function typeClass(type) {
-  const t = type.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
-  return 'type-' + t;
-}
-
 function toast(msg) {
   const el = $('#toast');
+  if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toast._t);
@@ -299,11 +295,12 @@ function toast(msg) {
 }
 
 async function copyText(text, btn) {
+  const clean = String(text).replace(/^\$\s*/, '');
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(clean);
   } catch (_) {
     const ta = document.createElement('textarea');
-    ta.value = text;
+    ta.value = clean;
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
@@ -312,230 +309,324 @@ async function copyText(text, btn) {
     document.body.removeChild(ta);
   }
   if (btn) {
-    btn.classList.add('copied');
-    const label = btn.querySelector('span');
-    const prev = label ? label.textContent : null;
-    if (label) label.textContent = 'copied';
+    const label = btn.querySelector('[data-copy-label]') || btn.querySelector('span:last-child');
+    const orig = label ? label.textContent : null;
+    if (label) { label.textContent = 'Copied'; label.classList.add('copy-feedback'); }
+    btn.classList.add('copy-feedback');
     setTimeout(() => {
-      btn.classList.remove('copied');
-      if (label && prev) label.textContent = prev;
+      if (label && orig) { label.textContent = orig; label.classList.remove('copy-feedback'); }
+      btn.classList.remove('copy-feedback');
     }, 1200);
   }
   toast('copied to clipboard');
 }
 
-function iconCopy() {
-  return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-}
-function iconArrowOut() {
-  return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+function domainName(domain) {
+  const d = (domain || '').trim() || 'target.com';
+  return d.split('.')[0] || 'target';
 }
 
-/* ---------- pipeline ---------- */
-function renderPipeline() {
-  const root = $('#pipeline-list');
-  root.innerHTML = PIPELINE.map(step => `
-    <li class="step">
-      <div class="step-num"><span>${esc(step.n)}</span></div>
-      <div class="step-info">
-        <h3 class="step-name">${esc(step.name)}</h3>
-        <p class="step-desc">${esc(step.desc)}</p>
-      </div>
-      <div class="step-cmd">
-        <pre><code><span class="cmd-prompt">$ </span>${esc(step.cmd)}</code></pre>
-      </div>
-      <div class="step-copy">
-        <button class="copy-btn" type="button" data-copy="${esc(step.cmd)}" title="Copy command">
-          ${iconCopy()}<span>copy</span>
-        </button>
-      </div>
-    </li>
-  `).join('');
+function applyTargetToCommand(cmd, domain) {
+  const name = domainName(domain);
+  return String(cmd)
+    .replaceAll('target.com', domain)
+    .replaceAll('target-assets', name + '-assets')
+    .replaceAll(' -k target', ' -k ' + name);
 }
 
-/* ---------- categories / tools ---------- */
-function renderFilters() {
-  const bar = $('#filter-bar');
-  const allBtn = bar.querySelector('[data-filter="all"]');
-  // keep the "All" button, append rest
-  const chips = CATEGORIES.map(cat => `
-    <button class="filter-chip" data-filter="${esc(cat.id)}" type="button">
-      ${esc(cat.name)} <span class="chip-n">${cat.tools.length}</span>
-    </button>
-  `).join('');
-  allBtn.insertAdjacentHTML('afterend', chips);
+/* ---------- state ---------- */
+const state = {
+  target: 'target.com',
+  stage: 'all',
+  query: ''
+};
+
+function getFiltered() {
+  const q = state.query.trim().toLowerCase();
+  return CATEGORIES.map(cat => {
+    const tools = cat.tools.filter(t => {
+      const inStage = state.stage === 'all' || cat.id === state.stage;
+      if (!inStage) return false;
+      if (!q) return true;
+      const hay = [t.id, t.type, t.name, t.desc, t.cmd || '', t.url || '', t.github || '', cat.name, cat.num].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    return { ...cat, tools };
+  }).filter(cat => cat.tools.length > 0);
 }
 
-function toolPrimaryLink(tool) {
-  return tool.url || tool.githubUrl || null;
+function totalVisible(filtered) {
+  return filtered.reduce((n, c) => n + c.tools.length, 0);
+}
+
+/* ---------- render: stage rail & chips ---------- */
+function renderStageNav() {
+  const rail = $('#stage-rail');
+  const chips = $('#stage-chips');
+  const allCount = CATEGORIES.reduce((n, c) => n + c.tools.length, 0);
+
+  const allBtn = (extraClass) => `
+    <button type="button" data-stage="all" aria-pressed="${state.stage === 'all' ? 'true' : 'false'}"
+      class="stage-btn js-stage-btn ${extraClass} ${state.stage === 'all' ? '' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'}">
+      <span>All stages</span>
+      <span class="stage-count font-mono text-mono-sm tabular-nums ${state.stage === 'all' ? '' : 'text-outline'}">${allCount}</span>
+    </button>`;
+
+  const catBtns = (extraClass) => CATEGORIES.map(cat => `
+    <button type="button" data-stage="${esc(cat.id)}" aria-pressed="${state.stage === cat.id ? 'true' : 'false'}"
+      class="stage-btn js-stage-btn ${extraClass} ${state.stage === cat.id ? '' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'}">
+      <span class="truncate">${esc(cat.num)} · ${esc(cat.name)}</span>
+      <span class="stage-count font-mono text-mono-sm tabular-nums ${state.stage === cat.id ? '' : 'text-outline'}">${cat.tools.length}</span>
+    </button>`).join('');
+
+  rail.innerHTML = allBtn('w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change') + catBtns('w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change gap-gutter-sm');
+
+  const chipBase = 'shrink-0 px-gutter-md py-gutter-xs rounded-full font-label text-label-md transition-colors duration-state-change border';
+  const chipActive = 'bg-secondary-container text-on-secondary-container border-transparent';
+  const chipIdle = 'bg-surface-container text-on-surface-variant border-outline-variant hover:bg-surface-container-high hover:text-on-surface';
+  chips.innerHTML = `
+    <button type="button" data-stage="all" aria-pressed="${state.stage === 'all' ? 'true' : 'false'}" class="stage-btn js-stage-btn ${chipBase} ${state.stage === 'all' ? chipActive : chipIdle}">All · ${allCount}</button>
+    ${CATEGORIES.map(cat => `
+      <button type="button" data-stage="${esc(cat.id)}" aria-pressed="${state.stage === cat.id ? 'true' : 'false'}" class="stage-btn js-stage-btn ${chipBase} ${state.stage === cat.id ? chipActive : chipIdle}">${esc(cat.name)} · ${cat.tools.length}</button>
+    `).join('')}
+  `;
+
+  $$('.js-stage-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.stage = btn.getAttribute('data-stage') || 'all';
+      renderStageNav();
+      renderTools();
+    });
+  });
+}
+
+function typeBadgeClass(type) {
+  const t = String(type).toLowerCase();
+  if (t === 'cli') return 'bg-tertiary-container text-on-tertiary-container';
+  if (t === 'web') return 'bg-surface-container-highest text-on-surface';
+  if (t === 'dataset') return 'bg-surface-container-high text-secondary border border-outline-variant';
+  if (t === 'framework') return 'bg-surface-container-high text-primary border border-outline-variant';
+  if (t === 'app') return 'bg-surface-container-highest text-on-surface';
+  if (t === 'wordlist') return 'bg-surface-container-high text-on-secondary-container border border-outline-variant';
+  if (t === 'platform') return 'bg-surface-container-highest text-on-surface';
+  if (t === 'learn') return 'bg-surface-container-highest text-on-surface';
+  if (t === 'burp ext') return 'bg-surface-container-high text-primary border border-outline-variant';
+  return 'bg-surface-container-highest text-on-surface';
+}
+
+function renderToolCard(tool, cat) {
+  const domain = state.target;
+  const cmd = tool.cmd ? applyTargetToCommand(tool.cmd, domain) : null;
+  const primary = tool.url || tool.githubUrl || null;
+  const nameHtml = primary
+    ? `<a href="${esc(primary)}" target="_blank" rel="noopener" class="hover:text-primary transition-colors duration-state-change">${esc(tool.name)}</a>`
+    : esc(tool.name);
+
+  const metaParts = [];
+  if (tool.github) metaParts.push(esc(tool.github));
+  if (tool.stars) metaParts.push(`${esc(tool.stars)} stars`);
+  if (tool.updated) metaParts.push(`upd ${esc(tool.updated)}`);
+  if (!tool.github && !tool.stars && !tool.updated && tool.urlLabel) metaParts.push(esc(tool.urlLabel));
+  const metaHtml = metaParts.length
+    ? `<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${metaParts.join(' · ')}</span>`
+    : `<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">${esc(cat.name)}</span>`;
+
+  const cmdBlock = cmd ? `
+    <footer class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm">
+      <code class="js-tool-cmd font-mono text-mono-md text-secondary overflow-x-auto whitespace-nowrap min-w-0" data-template="${esc(tool.cmd)}">${esc(cmd)}</code>
+      <button type="button" class="js-copy-cmd shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md" data-copy-label>Copy</span>
+      </button>
+    </footer>` : '';
+
+  let linkBlock = '';
+  if (!cmd && tool.url) {
+    const label = tool.urlLabel || tool.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    linkBlock = `
+    <footer class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm">
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary truncate">${esc(label)}</span>
+      <a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Open</span>
+      </a>
+    </footer>`;
+  } else if (cmd && tool.url) {
+    const label = tool.urlLabel || tool.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    linkBlock = `
+    <div class="flex items-center justify-between gap-gutter-md px-gutter-xs">
+      <a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change min-w-0">
+        <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">open_in_new</span>
+        <span class="truncate">${esc(label)}</span>
+      </a>
+      ${tool.githubUrl ? `<a href="${esc(tool.githubUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change shrink-0"><span>GitHub</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span></a>` : ''}
+    </div>`;
+  } else if (!cmd && tool.githubUrl) {
+    linkBlock = `
+    <footer class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm">
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary truncate">${esc((tool.github || 'github').replace('github · ', ''))}</span>
+      <a href="${esc(tool.githubUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Open</span>
+      </a>
+    </footer>`;
+  }
+
+  return `
+    <article class="tool-card rounded-lg bg-surface-container border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md" data-stage="${esc(cat.id)}" data-tool-id="${esc(tool.id)}">
+      <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0 flex-wrap">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">${esc(tool.id)}</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm ${typeBadgeClass(tool.type)}" data-design-text-token="mono-sm">${esc(tool.type.toUpperCase())}</span>
+          <h4 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">${nameHtml}</h4>
+        </div>
+        ${metaHtml}
+      </header>
+      <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">${esc(tool.desc)}</p>
+      ${cmdBlock}
+      ${linkBlock}
+    </article>`;
 }
 
 function renderTools() {
-  const root = $('#categories');
-  root.innerHTML = CATEGORIES.map(cat => {
-    const toolsHtml = cat.tools.map(t => {
-      const primary = toolPrimaryLink(t);
-      const nameHtml = primary
-        ? `<a href="${esc(primary)}" target="_blank" rel="noopener">${esc(t.name)}</a>`
-        : esc(t.name);
+  const container = $('#tool-cards-container');
+  const filtered = getFiltered();
+  const visible = totalVisible(filtered);
 
-      const metaParts = [];
-      if (t.github && t.githubUrl) {
-        metaParts.push(`<a href="${esc(t.githubUrl)}" target="_blank" rel="noopener">${esc(t.github)}</a>`);
-      } else if (t.github) {
-        metaParts.push(`<span>${esc(t.github)}</span>`);
-      }
-      if (t.stars) metaParts.push(`<span class="meta-star">${esc(t.stars)}</span>`);
-      if (t.updated) metaParts.push(`<span class="meta-upd">${esc(t.updated)}</span>`);
-      const metaHtml = metaParts.length ? `<div class="tool-meta">${metaParts.join('')}</div>` : '';
+  // Banner
+  const stage = state.stage === 'all' ? null : CATEGORIES.find(c => c.id === state.stage);
+  $('#stage-index-label').textContent = stage ? `STAGE ${stage.num}` : 'ALL STAGES';
+  $('#stage-title-label').textContent = stage ? stage.name : 'All tools';
+  $('#stage-desc-label').textContent = stage ? stage.desc : 'Browse the full toolkit across all 16 recon stages.';
+  $('#stage-count-badge').textContent = `${visible} tool${visible === 1 ? '' : 's'}`;
+  $('#visible-count-pill').textContent = `${visible} / 100`;
 
-      const cmdHtml = t.cmd ? `
-        <div class="cmd-block">
-          <pre><code>${esc(t.cmd)}</code></pre>
-          <button class="copy-btn" type="button" data-copy="${esc(t.cmd)}" title="Copy command">
-            ${iconCopy()}<span>copy</span>
-          </button>
-        </div>` : '';
-
-      // For Web/Dataset/Platform/Learn items that have a url label, show the link out.
-      // Also show for CLI items that have url but no github (nmap, chaos, crt.sh case: crt has both cmd and url).
-      let linkOut = '';
-      if (t.url && t.urlLabel) {
-        linkOut = `<a class="tool-link-out" href="${esc(t.url)}" target="_blank" rel="noopener">${iconArrowOut()}<span>${esc(t.urlLabel)}</span></a>`;
-      } else if (t.url && !t.githubUrl && !t.cmd) {
-        linkOut = `<a class="tool-link-out" href="${esc(t.url)}" target="_blank" rel="noopener">${iconArrowOut()}<span>${esc(t.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></a>`;
-      } else if (t.url && t.cmd && !t.githubUrl) {
-        // e.g. crt.sh / chaos / nmap: has cmd and a url; show link
-        const label = t.urlLabel || t.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        linkOut = `<a class="tool-link-out" href="${esc(t.url)}" target="_blank" rel="noopener">${iconArrowOut()}<span>${esc(label)}</span></a>`;
-      }
-
-      return `
-        <article class="tool-row" id="tool-${esc(t.id)}">
-          <div class="tool-id">${esc(t.id)}</div>
-          <div class="tool-type"><span class="type-badge ${typeClass(t.type)}">${esc(t.type)}</span></div>
-          <div class="tool-name-wrap">
-            <h4 class="tool-name">${nameHtml}</h4>
-            ${metaHtml}
-          </div>
-          <div class="tool-body">
-            <p class="tool-desc">${esc(t.desc)}</p>
-            ${cmdHtml}
-            ${linkOut}
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    return `
-      <section class="category is-open" id="cat-${esc(cat.id)}" data-cat="${esc(cat.id)}">
-        <button class="cat-head" type="button" aria-expanded="true" aria-controls="cat-body-${esc(cat.id)}">
-          <div class="cat-num">${esc(cat.num)}</div>
-          <div class="cat-title-wrap">
-            <h3 class="cat-title">${esc(cat.name)}</h3>
-            <p class="cat-desc">${esc(cat.desc)}</p>
-          </div>
-          <div class="cat-count">${cat.tools.length} tools</div>
-          <div class="cat-toggle" aria-hidden="true">+</div>
-        </button>
-        <div class="cat-body" id="cat-body-${esc(cat.id)}">
-          ${toolsHtml}
-        </div>
-      </section>
-    `;
-  }).join('');
-}
-
-/* ---------- interactions ---------- */
-function wireCopy() {
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-copy]');
-    if (!btn) return;
-    const text = btn.getAttribute('data-copy');
-    copyText(text, btn);
-  });
-
-  const copyAll = $('#copy-all');
-  copyAll.addEventListener('click', () => {
-    const all = PIPELINE.map(s => s.cmd).join('\n');
-    copyText(all, copyAll);
-  });
-}
-
-function wireAccordion() {
-  $$('.cat-head').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cat = btn.closest('.category');
-      const open = cat.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-}
-
-function wireFilters() {
-  const chips = $$('.filter-chip');
-  const cats = $$('.category');
-  const countEl = $('#visible-count');
-
-  function apply(filter) {
-    chips.forEach(ch => ch.classList.toggle('active', ch.dataset.filter === filter));
-    let visibleTools = 0;
-    cats.forEach(cat => {
-      const match = filter === 'all' || cat.dataset.cat === filter;
-      cat.hidden = !match;
-      if (match) {
-        visibleTools += cat.querySelectorAll('.tool-row').length;
-        // When filtering to a single category, make sure it's open
-        if (filter !== 'all') {
-          cat.classList.add('is-open');
-          const btn = cat.querySelector('.cat-head');
-          if (btn) btn.setAttribute('aria-expanded', 'true');
-        }
-      }
-    });
-    countEl.textContent = String(visibleTools);
-    // Scroll the tools section into view when filtering (but not on initial load)
-    if (wireFilters._user) {
-      const toolsSection = $('#tools');
-      const topbarH = 58;
-      const filterH = $('#filter-bar').offsetHeight || 0;
-      const top = toolsSection.getBoundingClientRect().top + window.scrollY - topbarH - filterH - 10;
-      const current = window.scrollY;
-      // only scroll if we are below the tools heading
-      if (current > top + 120) {
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-      }
-    }
+  if (visible === 0) {
+    container.innerHTML = `
+      <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-primary">No matches</span>
+        <p class="text-body-md text-on-surface-variant">Nothing matched "<span class="text-on-surface">${esc(state.query)}</span>" in this view. Clear the search or switch stage.</p>
+      </div>`;
+    return;
   }
 
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      wireFilters._user = true;
-      apply(chip.dataset.filter);
+  // Render grouped by category (keeps context), but only categories that have matches
+  container.innerHTML = filtered.map(cat => {
+    const showCatHeader = state.stage === 'all' || filtered.length > 1;
+    const header = showCatHeader ? `
+      <div class="flex items-center gap-gutter-md pt-gutter-sm">
+        <span class="font-mono text-mono-sm text-primary tabular-nums">${esc(cat.num)}</span>
+        <span class="font-label text-label-lg text-on-surface">${esc(cat.name)}</span>
+        <span class="font-mono text-mono-sm text-outline tabular-nums">${cat.tools.length}</span>
+        <span class="flex-1 h-px bg-outline-variant"></span>
+      </div>` : '';
+    return header + cat.tools.map(t => renderToolCard(t, cat)).join('');
+  }).join('');
+
+  // wire copy buttons on tool cards
+  $$('.js-copy-cmd', container).forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.parentElement.querySelector('.js-tool-cmd');
+      if (!code) return;
+      copyText(code.textContent, btn);
     });
   });
 }
 
-function wireToTop() {
-  const btn = $('#to-top');
-  const onScroll = () => {
-    if (window.scrollY > 600) btn.classList.add('show');
-    else btn.classList.remove('show');
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  onScroll();
+/* ---------- pipeline & target ---------- */
+function updateTarget(raw) {
+  state.target = (raw || '').trim() || 'target.com';
+  $$('.js-target-domain').forEach(el => { el.textContent = state.target; });
+
+  // pipeline command templates
+  $$('.js-cmd-code[data-template]').forEach(el => {
+    const tpl = el.getAttribute('data-template');
+    el.textContent = tpl.replace(/\{\{TARGET\}\}/g, state.target).replace(/\{\{TARGET_NAME\}\}/g, domainName(state.target));
+  });
+
+  // hero preview
+  updateHeroPreview();
+  // tool cards
+  renderTools();
+}
+
+function getActivePipelineCommands() {
+  const lines = [];
+  $$('#pipeline-steps-list [data-step]').forEach(row => {
+    const cb = row.querySelector('.js-step-toggle');
+    const code = row.querySelector('.js-cmd-code');
+    if (cb && cb.checked && code) lines.push(code.textContent.replace(/^\$\s*/, ''));
+  });
+  return lines;
+}
+
+function updateHeroPreview() {
+  const lines = getActivePipelineCommands();
+  const preview = $('#hero-script-preview');
+  if (preview) preview.textContent = lines.join('\n') || '# Select at least one pipeline step below';
+  const count = lines.length;
+  const counter = $('#hero-step-count');
+  if (counter) counter.textContent = `${count} / 6 enabled`;
+}
+
+function wirePipeline() {
+  // per-step copy
+  $$('.js-copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const codeEl = btn.closest('div').querySelector('.js-cmd-code') || btn.parentElement.querySelector('.js-cmd-code');
+      if (!codeEl) return;
+      copyText(codeEl.textContent, btn);
+    });
+  });
+
+  // toggles
+  $$('.js-step-toggle').forEach(cb => cb.addEventListener('change', updateHeroPreview));
+
+  // copy all
+  const copyAll = $('#copy-all-pipeline');
+  if (copyAll) {
+    copyAll.addEventListener('click', () => {
+      const lines = getActivePipelineCommands();
+      copyText(lines.join('\n') || '# no steps selected', copyAll);
+    });
+  }
+
+  // hero copy
+  const heroCopy = $('#copy-hero-script');
+  if (heroCopy) {
+    heroCopy.addEventListener('click', () => {
+      const lines = getActivePipelineCommands();
+      copyText(lines.join('\n') || '# no steps selected', heroCopy);
+    });
+  }
+}
+
+function wireTarget() {
+  const input = $('#target-input');
+  if (!input) return;
+  input.addEventListener('input', (e) => updateTarget(e.target.value));
+}
+
+function wireSearch() {
+  const input = $('#toolkit-search');
+  if (!input) return;
+  input.addEventListener('input', (e) => {
+    state.query = e.target.value || '';
+    renderTools();
+  });
 }
 
 /* ---------- init ---------- */
 function init() {
-  renderPipeline();
-  renderFilters();
+  renderStageNav();
   renderTools();
-  wireCopy();
-  wireAccordion();
-  wireFilters();
-  wireToTop();
+  wirePipeline();
+  wireTarget();
+  wireSearch();
+  // initial target sync (in case browser restored value)
+  const input = $('#target-input');
+  if (input && input.value && input.value !== 'target.com') updateTarget(input.value);
+  else updateHeroPreview();
 }
 
 if (document.readyState === 'loading') {
