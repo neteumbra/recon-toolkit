@@ -1,7 +1,7 @@
 # Recon is the Bug
 
 <p align="center">
-  <strong>Visit the live page:</strong> <a href="https://neteumbra.github.io/recon-toolkit/">https://neteumbra.github.io/recon-toolkit/</a>
+  <strong>Visit the live page:</strong> <a href="https://neteumbra.dev/recon-toolkit/">https://neteumbra.dev/recon-toolkit/</a>
 </p>
 
 A focused, practical recon field manual for bug bounty hunters: **100 tools**, **16 stages**, and a **6-step pipeline** from scope to prioritized findings. Built for authorized security testing only.
