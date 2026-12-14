@@ -416,56 +416,10 @@ nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
         </div>
       </section>
 
-      <!-- SECTION 3: The Toolkit -->
-      <section id="toolkit" class="bg-surface-container-low">
-        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-section">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
-            <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">/ ALL 100 TOOLS</span>
-              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">THE TOOLKIT</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Browse 100 recon tools across 16 stages. Filter by stage or search by name, command, or keyword.</p>
-            </div>
-
-            <div class="flex items-center gap-2 bg-surface border border-outline-variant px-3 py-2 rounded-xs w-full md:w-96">
-              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">search</span>
-              <input id="toolkit-search" type="search" placeholder="Search tools, commands, or stages..." aria-label="Search tools" class="w-full bg-transparent border-0 p-0 font-label text-label-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
-              <span id="visible-count-pill" data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">100 / 100</span>
-            </div>
-          </div>
-
-          <!-- Mobile stage chips -->
-          <div id="stage-chips" class="lg:hidden flex items-center gap-gutter-sm overflow-x-auto pb-gutter-sm mb-gutter-lg -mx-gutter-md px-gutter-md md:-mx-page-margin md:px-page-margin"></div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <!-- Left: Stage rail -->
-            <aside class="hidden lg:flex lg:col-span-4 border border-outline-variant bg-surface rounded-xs flex-col sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
-              <div class="px-gutter-lg py-gutter-md border-b border-outline-variant">
-                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">16 stages</span>
-              </div>
-              <div id="stage-rail" class="p-gutter-sm flex flex-col gap-1"></div>
-            </aside>
-
-            <!-- Right: tools -->
-            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-              <div class="border border-outline-variant bg-surface p-gutter-lg rounded-xs flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
-                <div class="min-w-0">
-                  <span id="stage-index-label" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">ALL STAGES</span>
-                  <h3 id="stage-title-label" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">All tools</h3>
-                  <p id="stage-desc-label" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Browse the full toolkit across all 16 recon stages.</p>
-                </div>
-                <span id="stage-count-badge" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant border border-outline-variant px-2.5 py-1 rounded-xs tabular-nums shrink-0">100 tools</span>
-              </div>
-
-              <div id="tool-cards-container" class="flex flex-col gap-gutter-lg"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
       <!-- SECTION 4: GitHub Follow & Open Source Community -->
-      <section id="github" class="border-t border-outline-variant bg-surface">
-        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-section">
+      <section id="github" class="border-t border-outline-variant bg-surface relative overflow-hidden">
+        <canvas id="ascii-profile-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-section relative z-10">
           <div class="grid grid-cols-1 lg:grid-cols-12 border border-outline-variant bg-surface-container-low">
             <div class="lg:col-span-7 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg border-b lg:border-b-0 lg:border-r border-outline-variant">
               <div class="flex flex-col gap-gutter-sm">
@@ -530,6 +484,53 @@ nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
           </div>
         </div>
       </section>
+      <!-- SECTION 3: The Toolkit -->
+      <section id="toolkit" class="bg-surface-container-low">
+        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">/ ALL 100 TOOLS</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">THE TOOLKIT</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Browse 100 recon tools across 16 stages. Filter by stage or search by name, command, or keyword.</p>
+            </div>
+
+            <div class="flex items-center gap-2 bg-surface border border-outline-variant px-3 py-2 rounded-xs w-full md:w-96">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">search</span>
+              <input id="toolkit-search" type="search" placeholder="Search tools, commands, or stages..." aria-label="Search tools" class="w-full bg-transparent border-0 p-0 font-label text-label-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+              <span id="visible-count-pill" data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">100 / 100</span>
+            </div>
+          </div>
+
+          <!-- Mobile stage chips -->
+          <div id="stage-chips" class="lg:hidden flex items-center gap-gutter-sm overflow-x-auto pb-gutter-sm mb-gutter-lg -mx-gutter-md px-gutter-md md:-mx-page-margin md:px-page-margin"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left: Stage rail -->
+            <aside class="hidden lg:flex lg:col-span-4 border border-outline-variant bg-surface rounded-xs flex-col sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+              <div class="px-gutter-lg py-gutter-md border-b border-outline-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">16 stages</span>
+              </div>
+              <div id="stage-rail" class="p-gutter-sm flex flex-col gap-1"></div>
+            </aside>
+
+            <!-- Right: tools -->
+            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <div class="border border-outline-variant bg-surface p-gutter-lg rounded-xs flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                <div class="min-w-0">
+                  <span id="stage-index-label" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">ALL STAGES</span>
+                  <h3 id="stage-title-label" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">All tools</h3>
+                  <p id="stage-desc-label" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Browse the full toolkit across all 16 recon stages.</p>
+                </div>
+                <span id="stage-count-badge" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant border border-outline-variant px-2.5 py-1 rounded-xs tabular-nums shrink-0">100 tools</span>
+              </div>
+
+              <div id="tool-cards-container" class="flex flex-col gap-gutter-lg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
     </main>
 
     <!-- Footer -->
@@ -597,68 +598,73 @@ nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
   <div id="toast" class="fixed left-1/2 bottom-6 -translate-x-1/2 translate-y-2 opacity-0 pointer-events-none z-50 px-gutter-lg py-gutter-sm rounded-xs bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm shadow-lg transition-all duration-200" role="status" aria-live="polite"></div>
 
   <script>
-    // Procedural ASCII hero (from redesign)
+    // Procedural ASCII hero (from redesign) + reusable background
     (function () {
-      const canvas = document.getElementById('ascii-hero-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const chars = ' .:-=+*#%@01/\\[]{}<>';
-      let mode = 'wave';
-      let playing = true;
-      let t = 0;
-      let mouseX = -1;
-      let mouseY = -1;
-      const cellW = 14;
-      const cellH = 20;
-      function resizeCanvas() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(rect.width * dpr);
-        canvas.height = Math.floor(rect.height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      function drawAsciiFrame() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const w = rect.width;
-        const h = rect.height;
-        ctx.clearRect(0, 0, w, h);
-        ctx.font = '13px "Spline Sans Mono", monospace';
-        ctx.textBaseline = 'top';
-        const cols = Math.ceil(w / cellW);
-        const rows = Math.ceil(h / cellH);
-        for (let y = 0; y < rows; y++) {
-          for (let x = 0; x < cols; x++) {
-            const px = x * cellW;
-            const py = y * cellH;
-            let v = 0;
-            if (mode === 'wave') {
-              v = Math.sin(x * 0.14 + t) * Math.cos(y * 0.18 - t * 0.8) + Math.sin((x + y) * 0.09 - t * 1.1) * 0.6;
-              v = (v + 1.6) / 3.2;
-            } else if (mode === 'stream') {
-              const stream = Math.sin(x * 0.7 + Math.floor(t * 2 + x) * 0.3);
-              v = ((y * 0.15 - t * 1.8 + stream) % 1 + 1) % 1;
-            } else {
-              const dx = x - cols * 0.5;
-              const dy = (y - rows * 0.5) * 1.4;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              v = (Math.sin(dist * 0.35 - t * 2.2) + 1) * 0.5;
-            }
-            if (mouseX >= 0 && mouseY >= 0) {
-              const mdx = px - mouseX;
-              const mdy = py - mouseY;
-              const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-              if (mdist < 140) v = Math.min(1, v + (1 - mdist / 140) * 0.5);
-            }
-            const idx = Math.max(0, Math.min(chars.length - 1, Math.floor(v * (chars.length - 1))));
-            const ch = chars[idx];
-            if (ch !== ' ') {
-              const alpha = 0.08 + v * 0.25;
-              ctx.fillStyle = `rgba(233, 228, 212, ${alpha.toFixed(3)})`;
-              ctx.fillText(ch, px, py);
+      function initAsciiCanvas(canvas, opts) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const chars = ' .:-=+*#%@01/\[]{}<>';
+        let mode = (opts && opts.mode) || 'wave';
+        let playing = true;
+        let t = Math.random() * 10;
+        let mouseX = -1;
+        let mouseY = -1;
+        const cellW = 14;
+        const cellH = 20;
+        const alphaBase = (opts && opts.alphaBase) != null ? opts.alphaBase : 0.08;
+        const alphaAmp = (opts && opts.alphaAmp) != null ? opts.alphaAmp : 0.25;
+        const interactive = !!(opts && opts.interactive);
+
+        function resizeCanvas() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(rect.width * dpr);
+          canvas.height = Math.floor(rect.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function drawAsciiFrame() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const w = rect.width;
+          const h = rect.height;
+          ctx.clearRect(0, 0, w, h);
+          ctx.font = '13px "Spline Sans Mono", monospace';
+          ctx.textBaseline = 'top';
+          const cols = Math.ceil(w / cellW);
+          const rows = Math.ceil(h / cellH);
+          for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+              const px = x * cellW;
+              const py = y * cellH;
+              let v = 0;
+              if (mode === 'wave') {
+                v = Math.sin(x * 0.14 + t) * Math.cos(y * 0.18 - t * 0.8) + Math.sin((x + y) * 0.09 - t * 1.1) * 0.6;
+                v = (v + 1.6) / 3.2;
+              } else if (mode === 'stream') {
+                const stream = Math.sin(x * 0.7 + Math.floor(t * 2 + x) * 0.3);
+                v = ((y * 0.15 - t * 1.8 + stream) % 1 + 1) % 1;
+              } else {
+                const dx = x - cols * 0.5;
+                const dy = (y - rows * 0.5) * 1.4;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                v = (Math.sin(dist * 0.35 - t * 2.2) + 1) * 0.5;
+              }
+              if (interactive && mouseX >= 0 && mouseY >= 0) {
+                const mdx = px - mouseX;
+                const mdy = py - mouseY;
+                const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+                if (mdist < 140) v = Math.min(1, v + (1 - mdist / 140) * 0.5);
+              }
+              const idx = Math.max(0, Math.min(chars.length - 1, Math.floor(v * (chars.length - 1))));
+              const ch = chars[idx];
+              if (ch !== ' ') {
+                const alpha = alphaBase + v * alphaAmp;
+                ctx.fillStyle = `rgba(233, 228, 212, ${alpha.toFixed(3)})`;
+                ctx.fillText(ch, px, py);
+              }
             }
           }
         }
-      }
       let lastTime = 0;
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function loop(now) {
@@ -670,30 +676,38 @@ nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
       resizeCanvas(); drawAsciiFrame();
       if (!prefersReduced) requestAnimationFrame(loop);
       window.addEventListener('resize', () => { resizeCanvas(); drawAsciiFrame(); });
-      canvas.parentElement.addEventListener('mousemove', (e) => {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        mouseX = e.clientX - rect.left; mouseY = e.clientY - rect.top;
-        if (!playing || prefersReduced) drawAsciiFrame();
-      });
-      canvas.parentElement.addEventListener('mouseleave', () => { mouseX = -1; mouseY = -1; });
-      document.querySelectorAll('.ascii-mode-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          mode = btn.getAttribute('data-ascii-mode');
-          document.querySelectorAll('.ascii-mode-btn').forEach((b) => { b.classList.remove('bg-primary', 'text-on-primary'); b.classList.add('text-on-surface-variant'); });
-          btn.classList.add('bg-primary', 'text-on-primary');
-          btn.classList.remove('text-on-surface-variant');
-          drawAsciiFrame();
+      if (interactive) {
+        canvas.parentElement.addEventListener('mousemove', (e) => {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          mouseX = e.clientX - rect.left; mouseY = e.clientY - rect.top;
+          if (!playing || prefersReduced) drawAsciiFrame();
         });
-      });
-      const toggleBtn = document.getElementById('ascii-toggle-play');
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          playing = !playing;
-          toggleBtn.textContent = playing ? 'Pause' : 'Resume';
-          if (playing && !prefersReduced) requestAnimationFrame(loop);
+        canvas.parentElement.addEventListener('mouseleave', () => { mouseX = -1; mouseY = -1; });
+        document.querySelectorAll('.ascii-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            mode = btn.getAttribute('data-ascii-mode');
+            document.querySelectorAll('.ascii-mode-btn').forEach((b) => { b.classList.remove('bg-primary', 'text-on-primary'); b.classList.add('text-on-surface-variant'); });
+            btn.classList.add('bg-primary', 'text-on-primary');
+            btn.classList.remove('text-on-surface-variant');
+            drawAsciiFrame();
+          });
         });
+        const toggleBtn = document.getElementById('ascii-toggle-play');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            playing = !playing;
+            toggleBtn.textContent = playing ? 'Pause' : 'Resume';
+            if (playing && !prefersReduced) requestAnimationFrame(loop);
+          });
+        }
       }
-    })();
+      return { setMode: (m) => { mode = m; drawAsciiFrame(); } };
+    }
+
+    initAsciiCanvas(document.getElementById('ascii-hero-canvas'), { mode: 'wave', interactive: true, alphaBase: 0.08, alphaAmp: 0.25 });
+    initAsciiCanvas(document.getElementById('ascii-profile-canvas'), { mode: 'wave', interactive: false, alphaBase: 0.04, alphaAmp: 0.18 });
+  })();
+  
   </script>
   <script src="app.js"></script>
 </body></html>
