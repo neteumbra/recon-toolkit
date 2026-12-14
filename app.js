@@ -290,8 +290,13 @@ function toast(msg) {
   if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
+  el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+  el.classList.add('opacity-100', 'translate-y-0');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove('show'), 1600);
+  toast._t = setTimeout(() => {
+    el.classList.remove('show', 'opacity-100', 'translate-y-0');
+    el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+  }, 1600);
 }
 
 async function copyText(text, btn) {
@@ -365,29 +370,33 @@ function renderStageNav() {
   const chips = $('#stage-chips');
   const allCount = CATEGORIES.reduce((n, c) => n + c.tools.length, 0);
 
-  const allBtn = (extraClass) => `
+  const railBase = 'stage-btn js-stage-btn w-full flex items-center justify-between px-3 py-2 rounded-xs font-label text-label-md transition-colors duration-state-change gap-gutter-sm';
+  const railActive = 'bg-primary text-on-primary';
+  const railIdle = 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface';
+
+  const allBtn = () => `
     <button type="button" data-stage="all" aria-pressed="${state.stage === 'all' ? 'true' : 'false'}"
-      class="stage-btn js-stage-btn ${extraClass} ${state.stage === 'all' ? '' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'}">
+      class="${railBase} ${state.stage === 'all' ? railActive : railIdle}">
       <span>All stages</span>
-      <span class="stage-count font-mono text-mono-sm tabular-nums ${state.stage === 'all' ? '' : 'text-outline'}">${allCount}</span>
+      <span class="tabular-nums">${allCount}</span>
     </button>`;
 
-  const catBtns = (extraClass) => CATEGORIES.map(cat => `
+  const catBtns = () => CATEGORIES.map(cat => `
     <button type="button" data-stage="${esc(cat.id)}" aria-pressed="${state.stage === cat.id ? 'true' : 'false'}"
-      class="stage-btn js-stage-btn ${extraClass} ${state.stage === cat.id ? '' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'}">
-      <span class="truncate">${esc(cat.num)} · ${esc(cat.name)}</span>
-      <span class="stage-count font-mono text-mono-sm tabular-nums ${state.stage === cat.id ? '' : 'text-outline'}">${cat.tools.length}</span>
+      class="${railBase} ${state.stage === cat.id ? railActive : railIdle}">
+      <span class="truncate text-left">${esc(cat.num)} · ${esc(cat.name)}</span>
+      <span class="tabular-nums shrink-0">${cat.tools.length}</span>
     </button>`).join('');
 
-  rail.innerHTML = allBtn('w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change') + catBtns('w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change gap-gutter-sm');
+  if (rail) rail.innerHTML = allBtn() + catBtns();
 
-  const chipBase = 'shrink-0 px-gutter-md py-gutter-xs rounded-full font-label text-label-md transition-colors duration-state-change border';
-  const chipActive = 'bg-secondary-container text-on-secondary-container border-transparent';
-  const chipIdle = 'bg-surface-container text-on-surface-variant border-outline-variant hover:bg-surface-container-high hover:text-on-surface';
-  chips.innerHTML = `
-    <button type="button" data-stage="all" aria-pressed="${state.stage === 'all' ? 'true' : 'false'}" class="stage-btn js-stage-btn ${chipBase} ${state.stage === 'all' ? chipActive : chipIdle}">All · ${allCount}</button>
+  const chipBase = 'stage-btn js-stage-btn shrink-0 px-3 py-1.5 rounded-xs font-label text-label-sm uppercase transition-colors duration-state-change border';
+  const chipActive = 'bg-primary text-on-primary border-primary';
+  const chipIdle = 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary hover:text-on-surface';
+  if (chips) chips.innerHTML = `
+    <button type="button" data-stage="all" aria-pressed="${state.stage === 'all' ? 'true' : 'false'}" class="${chipBase} ${state.stage === 'all' ? chipActive : chipIdle}">All · ${allCount}</button>
     ${CATEGORIES.map(cat => `
-      <button type="button" data-stage="${esc(cat.id)}" aria-pressed="${state.stage === cat.id ? 'true' : 'false'}" class="stage-btn js-stage-btn ${chipBase} ${state.stage === cat.id ? chipActive : chipIdle}">${esc(cat.name)} · ${cat.tools.length}</button>
+      <button type="button" data-stage="${esc(cat.id)}" aria-pressed="${state.stage === cat.id ? 'true' : 'false'}" class="${chipBase} ${state.stage === cat.id ? chipActive : chipIdle}">${esc(cat.num)} ${esc(cat.name)}</button>
     `).join('')}
   `;
 
@@ -402,16 +411,16 @@ function renderStageNav() {
 
 function typeBadgeClass(type) {
   const t = String(type).toLowerCase();
-  if (t === 'cli') return 'bg-tertiary-container text-on-tertiary-container';
-  if (t === 'web') return 'bg-surface-container-highest text-on-surface';
-  if (t === 'dataset') return 'bg-surface-container-high text-secondary border border-outline-variant';
-  if (t === 'framework') return 'bg-surface-container-high text-primary border border-outline-variant';
-  if (t === 'app') return 'bg-surface-container-highest text-on-surface';
-  if (t === 'wordlist') return 'bg-surface-container-high text-on-secondary-container border border-outline-variant';
-  if (t === 'platform') return 'bg-surface-container-highest text-on-surface';
-  if (t === 'learn') return 'bg-surface-container-highest text-on-surface';
-  if (t === 'burp ext') return 'bg-surface-container-high text-primary border border-outline-variant';
-  return 'bg-surface-container-highest text-on-surface';
+  if (t === 'cli') return 'text-on-surface bg-surface-container-high border border-outline';
+  if (t === 'web') return 'text-on-primary bg-primary';
+  if (t === 'dataset') return 'text-primary bg-surface-container-high border border-outline';
+  if (t === 'framework') return 'text-on-surface bg-surface-container-high border border-outline';
+  if (t === 'app') return 'text-on-surface bg-surface-container-high border border-outline';
+  if (t === 'wordlist') return 'text-on-surface bg-surface-container-high border border-outline';
+  if (t === 'platform') return 'text-primary bg-surface-container-high border border-outline';
+  if (t === 'learn') return 'text-on-surface bg-surface-container-high border border-outline';
+  if (t === 'burp ext') return 'text-primary bg-surface-container-high border border-outline';
+  return 'text-on-surface bg-surface-container-high border border-outline';
 }
 
 function renderToolCard(tool, cat) {
@@ -428,61 +437,61 @@ function renderToolCard(tool, cat) {
   if (tool.updated) metaParts.push(`upd ${esc(tool.updated)}`);
   if (!tool.github && !tool.stars && !tool.updated && tool.urlLabel) metaParts.push(esc(tool.urlLabel));
   const metaHtml = metaParts.length
-    ? `<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${metaParts.join(' · ')}</span>`
-    : `<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">${esc(cat.name)}</span>`;
+    ? `<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">${metaParts.join(' · ')}</span>`
+    : `<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">${esc(cat.name)}</span>`;
 
   const cmdBlock = cmd ? `
-    <footer class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm">
-      <code class="js-tool-cmd font-mono text-mono-md text-secondary overflow-x-auto whitespace-nowrap min-w-0" data-template="${esc(tool.cmd)}">${esc(cmd)}</code>
-      <button type="button" class="js-copy-cmd shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+    <div class="flex items-center justify-between gap-gutter-md bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 rounded-xs">
+      <code class="js-tool-cmd tool-cmd font-label text-label-md text-primary overflow-x-auto whitespace-nowrap min-w-0" data-template="${esc(tool.cmd)}">${esc(cmd)}</code>
+      <button type="button" class="js-copy-cmd shrink-0 inline-flex items-center gap-gutter-xs px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary transition-colors duration-state-change">
         <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-        <span data-design-text-token="label-md" class="font-label text-label-md" data-copy-label>Copy</span>
+        <span data-copy-label>Copy</span>
       </button>
-    </footer>` : '';
+    </div>` : '';
 
   let linkBlock = '';
   if (!cmd && tool.url) {
     const label = tool.urlLabel || tool.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
     linkBlock = `
-    <footer class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm">
-      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary truncate">${esc(label)}</span>
-      <a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+    <div class="flex items-center justify-between gap-gutter-md bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 rounded-xs">
+      <span class="font-label text-label-md text-primary truncate">${esc(label)}</span>
+      <a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-gutter-xs px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary transition-colors duration-state-change">
         <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
-        <span data-design-text-token="label-md" class="font-label text-label-md">Open</span>
+        <span>Open</span>
       </a>
-    </footer>`;
+    </div>`;
   } else if (cmd && tool.url) {
     const label = tool.urlLabel || tool.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
     linkBlock = `
-    <div class="flex items-center justify-between gap-gutter-md px-gutter-xs">
-      <a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change min-w-0">
+    <div class="flex items-center justify-between gap-gutter-md px-0.5">
+      <a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change min-w-0 uppercase">
         <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">open_in_new</span>
         <span class="truncate">${esc(label)}</span>
       </a>
-      ${tool.githubUrl ? `<a href="${esc(tool.githubUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change shrink-0"><span>GitHub</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span></a>` : ''}
+      ${tool.githubUrl ? `<a href="${esc(tool.githubUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change shrink-0 uppercase"><span>GitHub</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span></a>` : ''}
     </div>`;
   } else if (!cmd && tool.githubUrl) {
     linkBlock = `
-    <footer class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm">
-      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary truncate">${esc((tool.github || 'github').replace('github · ', ''))}</span>
-      <a href="${esc(tool.githubUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+    <div class="flex items-center justify-between gap-gutter-md bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 rounded-xs">
+      <span class="font-label text-label-md text-primary truncate">${esc((tool.github || 'github').replace('github · ', ''))}</span>
+      <a href="${esc(tool.githubUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-gutter-xs px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary transition-colors duration-state-change">
         <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
-        <span data-design-text-token="label-md" class="font-label text-label-md">Open</span>
+        <span>Open</span>
       </a>
-    </footer>`;
+    </div>`;
   }
 
   return `
-    <article class="tool-card rounded-lg bg-surface-container border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md" data-stage="${esc(cat.id)}" data-tool-id="${esc(tool.id)}">
+    <article class="tool-card bg-surface border border-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-primary" data-stage="${esc(cat.id)}" data-tool-id="${esc(tool.id)}">
       <header class="flex flex-wrap items-start justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-md min-w-0 flex-wrap">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">${esc(tool.id)}</span>
-          <span class="px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm ${typeBadgeClass(tool.type)}" data-design-text-token="mono-sm">${esc(tool.type.toUpperCase())}</span>
-          <h4 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">${nameHtml}</h4>
+        <div class="flex items-center gap-3 min-w-0 flex-wrap">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">${esc(tool.id)}</span>
+          <span class="px-2 py-0.5 rounded-xs font-label text-label-sm uppercase ${typeBadgeClass(tool.type)}" data-design-text-token="label-sm">${esc(tool.type.toUpperCase())}</span>
+          <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">${nameHtml}</h4>
         </div>
         ${metaHtml}
       </header>
-      <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">${esc(tool.desc)}</p>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${esc(tool.desc)}</p>
       ${cmdBlock}
       ${linkBlock}
     </article>`;
@@ -498,14 +507,18 @@ function renderTools() {
   $('#stage-index-label').textContent = stage ? `STAGE ${stage.num}` : 'ALL STAGES';
   $('#stage-title-label').textContent = stage ? stage.name : 'All tools';
   $('#stage-desc-label').textContent = stage ? stage.desc : 'Browse the full toolkit across all 16 recon stages.';
-  $('#stage-count-badge').textContent = `${visible} tool${visible === 1 ? '' : 's'}`;
-  $('#visible-count-pill').textContent = `${visible} / 100`;
+  const countBadge = $('#stage-count-badge');
+  if (countBadge) countBadge.textContent = `${visible} tool${visible === 1 ? '' : 's'}`;
+  const vis = $('#visible-count-pill');
+  if (vis) vis.textContent = `${visible} / 100`;
+  const tkCount = $('#toolkit-count-badge');
+  if (tkCount) tkCount.textContent = `${visible} / 100`;
 
   if (visible === 0) {
     container.innerHTML = `
-      <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
-        <span class="font-mono text-mono-sm text-primary">No matches</span>
-        <p class="text-body-md text-on-surface-variant">Nothing matched "<span class="text-on-surface">${esc(state.query)}</span>" in this view. Clear the search or switch stage.</p>
+      <div class="bg-surface border border-outline-variant rounded-xs p-gutter-xl flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-primary uppercase">No matches</span>
+        <p class="font-body text-body-md text-on-surface-variant">Nothing matched "<span class="text-on-surface">${esc(state.query)}</span>" in this view. Clear the search or switch stage.</p>
       </div>`;
     return;
   }
@@ -515,9 +528,9 @@ function renderTools() {
     const showCatHeader = state.stage === 'all' || filtered.length > 1;
     const header = showCatHeader ? `
       <div class="flex items-center gap-gutter-md pt-gutter-sm">
-        <span class="font-mono text-mono-sm text-primary tabular-nums">${esc(cat.num)}</span>
-        <span class="font-label text-label-lg text-on-surface">${esc(cat.name)}</span>
-        <span class="font-mono text-mono-sm text-outline tabular-nums">${cat.tools.length}</span>
+        <span class="font-label text-label-sm text-primary tabular-nums">${esc(cat.num)}</span>
+        <span class="font-label text-label-lg text-on-surface uppercase">${esc(cat.name)}</span>
+        <span class="font-label text-label-sm text-on-surface-variant tabular-nums">${cat.tools.length}</span>
         <span class="flex-1 h-px bg-outline-variant"></span>
       </div>` : '';
     return header + cat.tools.map(t => renderToolCard(t, cat)).join('');
@@ -538,10 +551,16 @@ function updateTarget(raw) {
   state.target = (raw || '').trim() || 'target.com';
   $$('.js-target-domain').forEach(el => { el.textContent = state.target; });
 
+  // keep all target inputs in sync
+  $$('.target-domain-input, #target-input, #hero-target-input').forEach(inp => {
+    if (inp && inp.value !== state.target) inp.value = state.target;
+  });
+
   // pipeline command templates
-  $$('.js-cmd-code[data-template]').forEach(el => {
+  $$('.js-cmd-code[data-template], .pipeline-cmd[data-template]').forEach(el => {
     const tpl = el.getAttribute('data-template');
-    el.textContent = tpl.replace(/\{\{TARGET\}\}/g, state.target).replace(/\{\{TARGET_NAME\}\}/g, domainName(state.target));
+    const rendered = tpl.replace(/\{\{TARGET\}\}/g, state.target).replace(/\{\{TARGET_NAME\}\}/g, domainName(state.target));
+    el.textContent = el.classList.contains('pipeline-cmd') ? '$ ' + rendered : rendered;
   });
 
   // hero preview
@@ -552,9 +571,11 @@ function updateTarget(raw) {
 
 function getActivePipelineCommands() {
   const lines = [];
-  $$('#pipeline-steps-list [data-step]').forEach(row => {
-    const cb = row.querySelector('.js-step-toggle');
-    const code = row.querySelector('.js-cmd-code');
+  const rows = $$('#pipeline-steps-list .pipeline-step');
+  const items = rows.length ? rows : $$('#pipeline-steps-list [data-step]');
+  items.forEach(row => {
+    const cb = row.querySelector('.js-step-toggle') || (row.matches && row.matches('.js-step-toggle') ? row : null);
+    const code = row.querySelector('.js-cmd-code') || row.querySelector('.pipeline-cmd');
     if (cb && cb.checked && code) lines.push(code.textContent.replace(/^\$\s*/, ''));
   });
   return lines;
@@ -562,11 +583,14 @@ function getActivePipelineCommands() {
 
 function updateHeroPreview() {
   const lines = getActivePipelineCommands();
-  const preview = $('#hero-script-preview');
+  const preview = $('#hero-script-preview') || $('#hero-chain-preview');
   if (preview) preview.textContent = lines.join('\n') || '# Select at least one pipeline step below';
   const count = lines.length;
-  const counter = $('#hero-step-count');
+  const counter = $('#hero-step-count') || $('#hero-chain-count');
   if (counter) counter.textContent = `${count} / 6 enabled`;
+  // also update "Copy all" label count
+  const copyAllLabel = $('#copy-all-steps-label');
+  if (copyAllLabel) copyAllLabel.textContent = `Copy all ${count} step${count === 1 ? '' : 's'}`;
 }
 
 function wirePipeline() {
@@ -583,7 +607,7 @@ function wirePipeline() {
   $$('.js-step-toggle').forEach(cb => cb.addEventListener('change', updateHeroPreview));
 
   // copy all
-  const copyAll = $('#copy-all-pipeline');
+  const copyAll = $('#copy-all-pipeline') || $('#copy-all-steps-btn');
   if (copyAll) {
     copyAll.addEventListener('click', () => {
       const lines = getActivePipelineCommands();
@@ -592,7 +616,7 @@ function wirePipeline() {
   }
 
   // hero copy
-  const heroCopy = $('#copy-hero-script');
+  const heroCopy = $('#copy-hero-script') || $('#copy-chain-btn');
   if (heroCopy) {
     heroCopy.addEventListener('click', () => {
       const lines = getActivePipelineCommands();
@@ -602,9 +626,10 @@ function wirePipeline() {
 }
 
 function wireTarget() {
-  const input = $('#target-input');
-  if (!input) return;
-  input.addEventListener('input', (e) => updateTarget(e.target.value));
+  const inputs = $$('.target-domain-input, #target-input, #hero-target-input');
+  inputs.forEach(input => {
+    input.addEventListener('input', (e) => updateTarget(e.target.value));
+  });
 }
 
 function wireSearch() {
@@ -618,6 +643,46 @@ function wireSearch() {
 
 /* ---------- follow modal ---------- */
 function wireFollowModal() {
+  // New startup modal (from redesign)
+  const ghModal = document.getElementById('github-welcome-modal');
+  const ghClose = document.getElementById('close-github-modal');
+  const ghDismiss = document.getElementById('dismiss-github-modal');
+  const ghReopen = document.getElementById('reopen-github-modal-btn');
+  const SEEN_KEY = 'recon_follow_modal_seen_v1';
+
+  function openGh() {
+    if (!ghModal) return;
+    ghModal.classList.remove('hidden');
+    ghModal.classList.add('flex');
+    ghModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGh(markSeen) {
+    if (!ghModal) return;
+    ghModal.classList.add('hidden');
+    ghModal.classList.remove('flex');
+    ghModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (markSeen) {
+      try { localStorage.setItem(SEEN_KEY, '1'); } catch (_) {}
+    }
+  }
+
+  if (ghModal) {
+    if (ghClose) ghClose.addEventListener('click', () => closeGh(true));
+    if (ghDismiss) ghDismiss.addEventListener('click', () => closeGh(true));
+    if (ghReopen) ghReopen.addEventListener('click', openGh);
+    ghModal.addEventListener('click', (e) => { if (e.target === ghModal) closeGh(true); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !ghModal.classList.contains('hidden')) closeGh(true);
+    });
+    // First visit: show once
+    let seen = false;
+    try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch (_) {}
+    if (!seen) openGh();
+  }
+
+  // Legacy modal support (older markup)
   const modal = document.getElementById('follow-modal');
   const openBtn = document.getElementById('open-follow-modal');
   const closeBtn = document.getElementById('close-follow-modal');
@@ -954,11 +1019,12 @@ function init() {
   wireTarget();
   wireSearch();
   wireFollowModal();
-  initAsciiHero();
-  // initial target sync (in case browser restored value)
-  const input = $('#target-input');
-  if (input && input.value && input.value !== 'target.com') updateTarget(input.value);
-  else updateHeroPreview();
+  // Frame-based hero only if the old canvas exists (redesign uses procedural inline hero)
+  if (document.getElementById('ascii-hero')) initAsciiHero();
+  // initial target sync (normalize templates/preview/tools)
+  const input = $('#target-input') || document.querySelector('.target-domain-input');
+  const initial = (input && input.value && input.value.trim()) ? input.value.trim() : 'target.com';
+  updateTarget(initial);
 }
 
 if (document.readyState === 'loading') {

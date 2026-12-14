@@ -1,101 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en" class="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recon is the bug. — Bug Bounty Recon Toolkit</title>
-  <meta name="description" content="100 bug bounty recon tools, in the order you actually use them. From an organization name to a prioritized list of findings: scope, subdomains, live hosts, URLs, JavaScript, parameters, and scanning.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0B1014">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Recon is the bug. — 100 Bug Bounty Recon Tools &amp; 6-Step Pipeline</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-/** @type {import('tailwindcss').Config} */
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        'primary': '#7DD3FC',
-        'on-primary': '#003547',
-        'primary-container': '#00A6D6',
-        'on-primary-container': '#001E2A',
-        'secondary': '#5EEAD4',
-        'on-secondary': '#003731',
-        'secondary-container': '#123B3A',
-        'on-secondary-container': '#99F6E4',
-        'tertiary': '#A5F3FC',
-        'on-tertiary': '#00363D',
-        'tertiary-container': '#0F3A40',
-        'on-tertiary-container': '#CFFAFE',
-        'error': '#FFB4AB',
-        'on-error': '#690005',
-        'error-container': '#93000A',
-        'on-error-container': '#FFDAD6',
-        'background': '#0B1014',
-        'on-background': '#E1E7EB',
-        'surface': '#0B1014',
-        'surface-dim': '#080D10',
-        'surface-bright': '#2E353A',
-        'surface-container-lowest': '#060A0D',
-        'surface-container-low': '#12181C',
-        'surface-container': '#171D22',
-        'surface-container-high': '#21282D',
-        'surface-container-highest': '#2C343A',
-        'on-surface': '#E1E7EB',
-        'on-surface-variant': '#BFC9D0',
-        'outline': '#89939A',
-        'outline-variant': '#2C353B',
-        'inverse-surface': '#E1E7EB',
-        'inverse-on-surface': '#12181C',
-        'inverse-primary': '#006684',
+        'primary': '#E9E4D4',
+        'on-primary': '#070708',
+        'primary-container': '#323126',
+        'on-primary-container': '#F6F1E0',
+        'secondary': '#CBC6B7',
+        'on-secondary': '#1D1C17',
+        'surface': '#070708',
+        'surface-container-low': '#0E0E10',
+        'surface-container': '#141416',
+        'surface-container-high': '#1C1B1D',
+        'surface-container-highest': '#262528',
+        'on-surface': '#E9E4D4',
+        'on-surface-variant': '#929091',
+        'outline': '#474648',
+        'outline-variant': '#262528',
+        'error': '#DE3730',
+        'on-error': '#070707',
+        'warning': '#CBC6B7',
+        'on-warning': '#1D1C12',
       },
       borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '10px',
-        'md': '10px',
-        'lg': '16px',
-        'xl': '20px',
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '2px',
+        'md': '4px',
         'full': '9999px',
       },
       spacing: {
         'gutter-xs': '4px',
         'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '24px',
-        'section-sm': '32px',
-        'section-lg': '56px',
-        'page-margin': '24px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
       },
       fontFamily: {
-        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'title': ['"DM Sans"', 'sans-serif'],
-        'body': ['"DM Sans"', 'sans-serif'],
-        'label': ['"DM Sans"', 'sans-serif'],
-        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
       },
       fontSize: {
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '800' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
-        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
       },
       transitionDuration: {
         'state-change': '120ms',
-        'surface-enter': '220ms',
+        'surface-enter': '240ms',
         'surface-exit': '150ms',
       },
       transitionDelay: {
@@ -104,7 +81,7 @@ globalThis.tailwind.config = {
         'surface-exit': '0ms',
       },
       transitionTimingFunction: {
-        'state-change': 'ease-out',
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
         'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
         'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
       },
@@ -112,476 +89,611 @@ globalThis.tailwind.config = {
   },
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geologica:wght@400;600&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
     [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
-    /* small helpers */
-    .tool-card[hidden] { display: none !important; }
-    .stage-btn[aria-pressed="true"] { background: #123B3A; color: #99F6E4; }
-    .stage-btn[aria-pressed="true"] .stage-count { color: #99F6E4; }
-    .copy-feedback { color: #5EEAD4 !important; }
-    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .arch-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(233, 228, 212, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(233, 228, 212, 0.045) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    @keyframes target-aura-pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(233, 228, 212, 0.0), 0 0 0 1px rgba(233, 228, 212, 0.18);
+        border-color: rgba(71, 70, 72, 1);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(233, 228, 212, 0.06), 0 0 18px 2px rgba(233, 228, 212, 0.18);
+        border-color: rgba(233, 228, 212, 0.75);
+      }
+    }
+    .target-aura {
+      animation: target-aura-pulse 2.2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
-  <div class="min-h-screen flex flex-col">
+  <div class="min-h-[1024px] flex flex-col bg-surface arch-grid-bg relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Sticky Top Navigation -->
-    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
-        <div class="flex items-center gap-gutter-lg min-w-0">
-          <a href="#top" class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change min-w-0">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-container-high border border-outline-variant text-primary shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
-            </span>
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">recon is the bug.</span>
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#top" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <img src="https://github.com/neteumbra.png" alt="neteumbra avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" loading="lazy">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase tracking-tight">RECON IS THE BUG.</span>
           </a>
-          <span class="hidden xl:inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-mono text-mono-sm whitespace-nowrap" data-design-text-token="mono-sm">
-            checked 8 Dec 2026
+          <span data-design-text-token="label-sm" class="hidden xl:inline-flex font-label text-label-sm text-on-surface-variant uppercase border border-outline-variant bg-surface-container-low px-2 py-1 rounded-xs">
+            checked 13 Dec 2026
           </span>
         </div>
 
-        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="#scope-rules" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Scope Rules</a>
-          <a href="#pipeline" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Pipeline</a>
-          <a href="#toolkit" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Toolkit (100)</a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#scope" class="font-label text-label-md text-on-surface-variant uppercase transition-colors duration-state-change hover:text-primary">Scope Rules</a>
+          <a href="#pipeline" class="font-label text-label-md text-on-surface-variant uppercase transition-colors duration-state-change hover:text-primary">Pipeline</a>
+          <a href="#toolkit" class="font-label text-label-md text-on-surface-variant uppercase transition-colors duration-state-change hover:text-primary">Toolkit (100)</a>
+          <a href="#github" class="font-label text-label-md text-on-surface-variant uppercase transition-colors duration-state-change hover:text-primary">GitHub</a>
         </nav>
 
-        <div class="flex items-center gap-gutter-md">
-          <label for="target-input" class="hidden sm:flex items-center gap-gutter-xs rounded-md bg-surface-container border border-outline-variant px-gutter-md py-gutter-xs focus-within:border-primary transition-colors duration-state-change">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">target:</span>
-            <input id="target-input" type="text" value="target.com" aria-label="Target domain variable" class="w-28 lg:w-32 bg-transparent border-0 p-0 font-mono text-mono-sm text-secondary focus:ring-0">
+        <div class="flex items-center gap-gutter-sm">
+          <label for="target-input" class="target-aura hidden sm:flex items-center gap-2 bg-surface-container-low border border-outline-variant px-2.5 py-1.5 rounded-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">target:</span>
+            <input id="target-input" type="text" value="target.com" aria-label="Target domain" class="target-domain-input w-28 bg-transparent border-0 p-0 font-label text-label-md text-primary focus:ring-0">
           </label>
-          <a href="#toolkit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change whitespace-nowrap shrink-0">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Open toolkit</span>
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#toolkit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 bg-primary text-on-primary border border-primary rounded-xs transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Open toolkit</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_downward</span>
           </a>
         </div>
       </div>
     </header>
 
-    <main id="top" class="flex-1">
-      <!-- Hero + Live Workbench -->
-      <section class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg border-b border-outline-variant">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <!-- Left Editorial Column -->
-          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
-            <div class="flex flex-wrap items-center gap-gutter-md">
-              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container whitespace-nowrap shrink-0">
-                <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm whitespace-nowrap">the 6-step pipeline</span>
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- HERO SECTION: Full-Bleed Animated ASCII Canvas + Maximalist Split -->
+      <section class="relative border-b border-outline-variant overflow-hidden bg-surface">
+        <!-- Procedural Animated ASCII Canvas -->
+        <canvas id="ascii-hero-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+
+        <div class="relative z-10 max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-10 md:py-14">
+          <!-- Hero Top Telemetry Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary bg-primary px-2.5 py-1 rounded-xs uppercase">
+                THE 6-STEP PIPELINE
               </span>
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Field manual · checked 8 Dec 2026</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">
+                FIELD MANUAL · CHECKED 8 DEC 2026
+              </span>
             </div>
 
-            <div class="flex flex-col gap-gutter-lg">
-              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
-                Recon is the bug<span class="text-primary">.</span>
-              </h1>
-              <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant max-w-prose text-pretty">
-                100 bug bounty recon tools, in the order you actually use them. From an organization name to a prioritized list of findings: scope, subdomains, live hosts, URLs, JavaScript, parameters, and scanning. Every link opened and verified, 71 commands ready to paste.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-gutter-lg">
-              <a href="#toolkit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change whitespace-nowrap">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Open the toolkit</span>
-              </a>
-              <a href="#pipeline" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change whitespace-nowrap">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">View 6-line pipeline</span>
-              </a>
-            </div>
-
-            <!-- 4 KPI Stats Strip -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-lg pt-gutter-lg border-t border-outline-variant">
-              <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface tabular-nums">100</span>
-                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">verified tools</span>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-on-surface tabular-nums">16</span>
-                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">recon stages</span>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-primary tabular-nums">71</span>
-                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">ready commands</span>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg text-tertiary tabular-nums">78</span>
-                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">open source</span>
-              </div>
+            <!-- ASCII Hero Mode Controls -->
+            <div class="flex items-center gap-gutter-xs bg-surface-container-low border border-outline-variant p-1 rounded-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase px-2">ASCII://SCAN</span>
+              <button type="button" data-ascii-mode="wave" class="ascii-mode-btn px-2.5 py-1 font-label text-label-sm uppercase rounded-xs bg-primary text-on-primary transition-colors duration-state-change">Wave</button>
+              <button type="button" data-ascii-mode="stream" class="ascii-mode-btn px-2.5 py-1 font-label text-label-sm uppercase rounded-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Stream</button>
+              <button type="button" data-ascii-mode="pulse" class="ascii-mode-btn px-2.5 py-1 font-label text-label-sm uppercase rounded-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Pulse</button>
+              <button type="button" id="ascii-toggle-play" class="px-2.5 py-1 font-label text-label-sm uppercase text-on-surface-variant hover:text-primary border-l border-outline-variant ml-1">Pause</button>
             </div>
           </div>
 
-          <!-- Right Column: ASCII hero + Workbench -->
-          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
-            <!-- ASCII Hero Animation -->
-            <div class="relative rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden min-h-[280px] md:min-h-[340px]">
-              <div class="absolute inset-0 flex items-center justify-between px-gutter-lg py-gutter-md z-10 pointer-events-none">
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="w-2 h-2 rounded-full bg-secondary animate-pulse" aria-hidden="true"></span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant">live recon surface</span>
+          <!-- 12-Column Maximalist Hero Frame -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 border border-outline-variant bg-surface-container-low">
+            <!-- Left 7 cols: Display Headline, Copy, CTAs, 4-Stat Strip -->
+            <div class="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-outline-variant">
+              <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-headline text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-tight text-balance">
+                  RECON IS THE BUG.
+                </h1>
+                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                  100 bug bounty recon tools, in the order you actually use them. From an organization name to a prioritized list of findings: scope, subdomains, live hosts, URLs, JavaScript, parameters, and scanning. Every link opened and verified, 71 commands ready to paste.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                  <!-- COMPONENT: button-with-icon -->
+                  <a href="#toolkit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-primary text-on-primary border border-primary rounded-xs transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Open the toolkit</span>
+                  </a>
+
+                  <!-- COMPONENT: button-secondary -->
+                  <a href="#pipeline" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-surface-container text-on-surface border border-outline rounded-xs transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">View 6-line pipeline</span>
+                  </a>
                 </div>
-                <span class="font-mono text-mono-sm text-primary/80">ascii://scan</span>
               </div>
-              <canvas id="ascii-hero" class="block w-full h-[280px] md:h-[340px]" aria-label="Animated ASCII recon visualization" role="img"></canvas>
-              <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container-lowest to-transparent pointer-events-none"></div>
+
+              <!-- 4-Column Architectural Metrics Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-outline-variant bg-surface-container divide-x divide-y sm:divide-y-0 divide-outline-variant">
+                <div class="p-gutter-md md:p-gutter-lg">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">100</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">verified tools</p>
+                </div>
+                <div class="p-gutter-md md:p-gutter-lg">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">16</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">recon stages</p>
+                </div>
+                <div class="p-gutter-md md:p-gutter-lg">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">71</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">ready commands</p>
+                </div>
+                <div class="p-gutter-md md:p-gutter-lg">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">78</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">open source</p>
+                </div>
+              </div>
             </div>
 
-          <aside class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
-            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-secondary text-title-md shrink-0" aria-hidden="true">terminal</span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface truncate">~/recon/<span class="js-target-domain text-secondary">target.com</span></span>
+            <!-- Right 5 cols: Live Target + Active 6-Step Chain Preview -->
+            <div class="lg:col-span-5 bg-surface flex flex-col justify-between">
+              <div class="px-gutter-lg py-gutter-md bg-surface-container border-b border-outline-variant flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">terminal</span>
+                  <span class="text-on-surface-variant">~/recon/</span>
+                  <input id="hero-target-input" type="text" value="target.com" aria-label="Edit target domain" class="target-domain-input w-32 bg-surface-container-high border border-outline px-2 py-0.5 rounded-xs font-label text-label-md text-primary focus:border-primary focus:ring-0">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase border border-outline-variant px-2 py-0.5 rounded-xs">candidate</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary bg-primary px-2 py-0.5 rounded-xs uppercase">live target</span>
+                </div>
               </div>
-              <div class="flex items-center gap-gutter-xs">
-                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant font-mono text-mono-sm whitespace-nowrap" data-design-text-token="mono-sm">candidate</span>
-                <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm whitespace-nowrap" data-design-text-token="mono-sm">live target</span>
-              </div>
-            </div>
 
-            <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span data-design-text-token="label-md" class="font-label text-label-md text-outline">Active 6-step chain preview</span>
-                <span id="hero-step-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">6 / 6 enabled</span>
-              </div>
-              <pre id="hero-script-preview" class="font-mono text-mono-sm text-on-surface overflow-x-auto leading-relaxed whitespace-pre-wrap">asnmap -org 'Target Inc' -silent | anew ranges.txt
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Active 6-step chain preview</span>
+                  <span id="hero-chain-count" data-count-alias="hero-step-count" data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tabular-nums">6 / 6 enabled</span>
+                </div>
+
+                <pre id="hero-script-preview" class="p-gutter-md bg-surface-container-low border border-outline-variant rounded-xs font-label text-label-md text-on-surface leading-relaxed overflow-x-auto whitespace-pre-wrap">asnmap -org 'Target Inc' -silent | anew ranges.txt
 subfinder -d target.com -all -silent | anew subs.txt
 puredns resolve subs.txt -r resolvers.txt -w resolved.txt
 httpx -l resolved.txt -sc -title -td -o live.txt
-katana -list live.txt -jc -silent | anew urls.txt
+katana -list live.txt -jc -silent | anew urls.txt && gau --subs target.com | anew urls.txt
 nuclei -l live.txt -s medium,high,critical -o findings.txt</pre>
-            </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-              <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Edit target domain above to update all snippets.</span>
-              <button type="button" id="copy-hero-script" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change whitespace-nowrap">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Copy chain</span>
-              </button>
-            </div>
-          </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3: Rules of the road -->
-      <section id="scope-rules" class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg">
-        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col md:flex-row items-start justify-between gap-gutter-xl">
-          <div class="flex flex-col gap-gutter-md max-w-prose">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Rules of the road</span>
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Stay in scope.</h2>
-            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant text-pretty">
-              Read the program policy first, respect rate limits and out-of-scope lists, and never test a host you aren't authorised to. Stars and last-commit dates were read from GitHub on 8 Dec 2026; they change.
-            </p>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">recon is the bug.</span>
-          </div>
-          <div class="shrink-0 w-16 h-16 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
-            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">verified_user</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 1: Interactive 6-Step Pipeline -->
-      <section id="pipeline" class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg border-b border-outline-variant">
-        <div class="flex flex-wrap items-end justify-between gap-gutter-xl mb-gutter-xl">
-          <div class="flex flex-col gap-gutter-sm">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Start here · Interactive pipeline builder</span>
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">The pipeline, in six lines.</h2>
-            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant max-w-prose">
-              The core chain most hunters run on a fresh program. Each step feeds the next file. Toggle steps to customize your bash script.
-            </p>
-          </div>
-          <button type="button" id="copy-all-pipeline" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">content_copy</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Copy all 6 steps</span>
-          </button>
-        </div>
-
-        <div class="rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
-          <!-- Pipeline Terminal Header -->
-          <div class="bg-surface-container-high px-gutter-lg md:px-gutter-xl py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm min-w-0">
-              <span class="material-symbols-outlined text-on-surface-variant text-title-md shrink-0" aria-hidden="true">folder_open</span>
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">$ ~/recon/<span class="js-target-domain text-secondary">target.com</span></span>
-            </div>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Pipe outputs step-by-step</span>
-          </div>
-
-          <!-- 6 Pipeline Steps -->
-          <div class="divide-y divide-outline-variant" id="pipeline-steps-list">
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="1">
-              <div class="lg:col-span-3 flex items-start gap-gutter-md">
-                <input type="checkbox" checked aria-label="Include step 01 Scope" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
-                <div class="flex flex-col gap-gutter-xs">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">01</span>
-                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Scope</h3>
-                  </div>
-                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Expand the program's roots into everything they own.</p>
+                <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Edit target domain above to update all snippets.</span>
+                  <button type="button" id="copy-hero-script" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 bg-surface-container-high text-on-surface border border-outline rounded-xs transition-colors duration-state-change hover:border-primary hover:text-primary">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                    <span id="copy-chain-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Copy chain</span>
+                  </button>
                 </div>
               </div>
-              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
-                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ asnmap -org 'Target Inc' -silent | anew ranges.txt">$ asnmap -org 'Target Inc' -silent | anew ranges.txt</code>
-                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="2">
-              <div class="lg:col-span-3 flex items-start gap-gutter-md">
-                <input type="checkbox" checked aria-label="Include step 02 Subdomains" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
-                <div class="flex flex-col gap-gutter-xs">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">02</span>
-                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Subdomains</h3>
-                  </div>
-                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Every passive source at once.</p>
-                </div>
-              </div>
-              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
-                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ subfinder -d {{TARGET}} -all -silent | anew subs.txt">$ subfinder -d target.com -all -silent | anew subs.txt</code>
-                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="3">
-              <div class="lg:col-span-3 flex items-start gap-gutter-md">
-                <input type="checkbox" checked aria-label="Include step 03 Resolve" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
-                <div class="flex flex-col gap-gutter-xs">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">03</span>
-                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Resolve</h3>
-                  </div>
-                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Keep only names that resolve, wildcards filtered.</p>
-                </div>
-              </div>
-              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
-                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ puredns resolve subs.txt -r resolvers.txt -w resolved.txt">$ puredns resolve subs.txt -r resolvers.txt -w resolved.txt</code>
-                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="4">
-              <div class="lg:col-span-3 flex items-start gap-gutter-md">
-                <input type="checkbox" checked aria-label="Include step 04 Probe" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
-                <div class="flex flex-col gap-gutter-xs">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">04</span>
-                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Probe</h3>
-                  </div>
-                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Live web servers with status, title and tech.</p>
-                </div>
-              </div>
-              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
-                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ httpx -l resolved.txt -sc -title -td -o live.txt">$ httpx -l resolved.txt -sc -title -td -o live.txt</code>
-                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="5">
-              <div class="lg:col-span-3 flex items-start gap-gutter-md">
-                <input type="checkbox" checked aria-label="Include step 05 Crawl" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
-                <div class="flex flex-col gap-gutter-xs">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">05</span>
-                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Crawl</h3>
-                  </div>
-                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Live crawl plus archived URLs, deduplicated.</p>
-                </div>
-              </div>
-              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
-                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ katana -list live.txt -jc -silent | anew urls.txt &amp;&amp; gau --subs {{TARGET}} | anew urls.txt">$ katana -list live.txt -jc -silent | anew urls.txt &amp;&amp; gau --subs target.com | anew urls.txt</code>
-                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-lg items-start lg:items-center px-gutter-lg md:px-gutter-xl py-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change" data-step="6">
-              <div class="lg:col-span-3 flex items-start gap-gutter-md">
-                <input type="checkbox" checked aria-label="Include step 06 Scan" class="js-step-toggle mt-1 rounded-sm bg-surface-container-lowest border-outline-variant text-primary focus:ring-primary">
-                <div class="flex flex-col gap-gutter-xs">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">06</span>
-                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Scan</h3>
-                  </div>
-                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Templates for the quick wins.</p>
-                </div>
-              </div>
-              <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-md min-w-0">
-                <code class="js-cmd-code font-mono text-mono-md text-on-surface overflow-x-auto whitespace-nowrap" data-template="$ nuclei -l live.txt -s medium,high,critical -o findings.txt">$ nuclei -l live.txt -s medium,high,critical -o findings.txt</code>
-                <button type="button" class="js-copy-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Scope Notice Footer -->
-          <div class="bg-surface-container-low px-gutter-lg md:px-gutter-xl py-gutter-md border-t border-outline-variant flex items-start sm:items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">warning</span>
-            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
-              <code class="font-mono text-mono-sm px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-secondary js-target-domain">target.com</code> is a placeholder. Only point these at assets listed in a program&#39;s written scope.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 2: The Toolkit -->
-      <section id="toolkit" class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg border-b border-outline-variant">
-        <div class="flex flex-wrap items-end justify-between gap-gutter-xl mb-gutter-xl">
-          <div class="flex flex-col gap-gutter-sm">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">/ All 100 tools</span>
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">The toolkit</h2>
-          </div>
-
-          <!-- Searchbar -->
-          <form role="search" class="w-full md:w-96 flex items-center gap-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-lg py-gutter-sm focus-within:border-primary transition-colors duration-state-change" onsubmit="return false;">
-            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">search</span>
-            <input id="toolkit-search" type="search" aria-label="Filter toolkit" placeholder="Search tools, commands, or stages..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-outline focus:ring-0">
-            <span id="visible-count-pill" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums shrink-0">100 / 100</span>
-          </form>
-        </div>
-
-        <!-- Mobile/Tablet stage chips -->
-        <div id="stage-chips" class="lg:hidden flex items-center gap-gutter-sm overflow-x-auto pb-gutter-sm mb-gutter-lg -mx-gutter-lg px-gutter-lg md:-mx-gutter-xl md:px-gutter-xl">
-          <!-- rendered by JS -->
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <!-- Left Sticky Stage Rail (desktop) -->
-          <aside class="hidden lg:flex lg:col-span-4 rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex-col gap-gutter-xs lg:sticky lg:top-20">
-            <div class="px-gutter-sm pb-gutter-sm mb-gutter-xs border-b border-outline-variant flex items-center justify-between">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">16 Recon Stages</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">100 total</span>
-            </div>
-            <div id="stage-rail" class="flex flex-col gap-gutter-xs">
-              <!-- rendered by JS -->
-            </div>
-          </aside>
-
-          <!-- Right Main Tool Cards Area -->
-          <div class="lg:col-span-8 flex flex-col gap-gutter-lg min-w-0">
-            <!-- Active Stage Banner -->
-            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-wrap items-start md:items-center justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-xs min-w-0">
-                <div class="flex items-center gap-gutter-sm flex-wrap">
-                  <span id="stage-index-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">ALL STAGES</span>
-                  <h3 id="stage-title-label" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">All tools</h3>
-                </div>
-                <p id="stage-desc-label" data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Browse the full toolkit across all 16 recon stages.</p>
-              </div>
-              <span id="stage-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant tabular-nums whitespace-nowrap">100 tools</span>
-            </div>
-
-            <!-- Tool Cards List -->
-            <div id="tool-cards-container" class="flex flex-col gap-gutter-lg">
-              <!-- rendered by JS -->
             </div>
           </div>
         </div>
       </section>
 
+      <!-- SECTION 1: Rules of the road — Stay in scope. -->
+      <section id="scope" class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+          <div class="border border-outline-variant bg-surface p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">RULES OF THE ROAD</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">STAY IN SCOPE.</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                For authorized security testing only. Always read the program policy, respect scope and rate limits, and never test systems you do not have explicit permission to assess. Tool metadata (stars, updates) was last checked on 13 Dec 2026 and may change.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase pt-1">recon is the bug.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Interactive Pipeline Builder — The pipeline, in six lines. -->
+      <section id="pipeline" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">START HERE · INTERACTIVE PIPELINE BUILDER</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">THE PIPELINE, IN SIX LINES.</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                The core chain most hunters run on a fresh program. Each step feeds the next file. Toggle steps to customize your bash script.
+              </p>
+            </div>
+            <button type="button" id="copy-all-pipeline" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-surface-container-high text-on-surface border border-outline rounded-xs transition-colors duration-state-change hover:border-primary hover:text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span id="copy-all-steps-label" data-copy-label data-design-text-token="label-md" class="font-label text-label-md uppercase">Copy all 6 steps</span>
+            </button>
+          </div>
+
+          <div class="border border-outline-variant bg-surface-container-low rounded-xs overflow-hidden">
+            <div class="px-gutter-lg py-3 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+              <span id="pipeline-path-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">$ ~/recon/target.com</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Pipe outputs step-by-step</span>
+            </div>
+
+            <div class="divide-y divide-outline-variant" id="pipeline-steps-list">
+              <!-- Step 01 -->
+              <div class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+                <label class="lg:col-span-3 flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" checked data-step="0" class="pipeline-checkbox js-step-toggle mt-1 rounded-xs bg-surface border-outline text-primary focus:ring-primary">
+                  <div>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase block">01 Scope</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Expand the program&#39;s roots into everything they own.</span>
+                  </div>
+                </label>
+                <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs">
+                  <code class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto" data-template="asnmap -org &#39;Target Inc&#39; -silent | anew ranges.txt">$ asnmap -org &#39;Target Inc&#39; -silent | anew ranges.txt</code>
+                  <button type="button" class="copy-step-btn js-copy-btn shrink-0 px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary"><span data-copy-label>Copy</span></button>
+                </div>
+              </div>
+
+              <!-- Step 02 -->
+              <div class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+                <label class="lg:col-span-3 flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" data-step="1" class="pipeline-checkbox js-step-toggle mt-1 rounded-xs bg-surface border-outline text-primary focus:ring-primary">
+                  <div>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase block">02 Subdomains</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Every passive source at once.</span>
+                  </div>
+                </label>
+                <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs">
+                  <code class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto" data-template="subfinder -d {{TARGET}} -all -silent | anew subs.txt">$ subfinder -d target.com -all -silent | anew subs.txt</code>
+                  <button type="button" class="copy-step-btn js-copy-btn shrink-0 px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary"><span data-copy-label>Copy</span></button>
+                </div>
+              </div>
+
+              <!-- Step 03 -->
+              <div class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+                <label class="lg:col-span-3 flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" checked data-step="2" class="pipeline-checkbox js-step-toggle mt-1 rounded-xs bg-surface border-outline text-primary focus:ring-primary">
+                  <div>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase block">03 Resolve</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Keep only names that resolve, wildcards filtered.</span>
+                  </div>
+                </label>
+                <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs">
+                  <code class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto" data-template="puredns resolve subs.txt -r resolvers.txt -w resolved.txt">$ puredns resolve subs.txt -r resolvers.txt -w resolved.txt</code>
+                  <button type="button" class="copy-step-btn js-copy-btn shrink-0 px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary"><span data-copy-label>Copy</span></button>
+                </div>
+              </div>
+
+              <!-- Step 04 -->
+              <div class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+                <label class="lg:col-span-3 flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" checked data-step="3" class="pipeline-checkbox js-step-toggle mt-1 rounded-xs bg-surface border-outline text-primary focus:ring-primary">
+                  <div>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase block">04 Probe</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Live web servers with status, title and tech.</span>
+                  </div>
+                </label>
+                <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs">
+                  <code class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto" data-template="httpx -l resolved.txt -sc -title -td -o live.txt">$ httpx -l resolved.txt -sc -title -td -o live.txt</code>
+                  <button type="button" class="copy-step-btn js-copy-btn shrink-0 px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary"><span data-copy-label>Copy</span></button>
+                </div>
+              </div>
+
+              <!-- Step 05 -->
+              <div class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+                <label class="lg:col-span-3 flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" checked data-step="4" class="pipeline-checkbox js-step-toggle mt-1 rounded-xs bg-surface border-outline text-primary focus:ring-primary">
+                  <div>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase block">05 Crawl</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Live crawl plus archived URLs, deduplicated.</span>
+                  </div>
+                </label>
+                <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs">
+                  <code class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto" data-template="katana -list live.txt -jc -silent | anew urls.txt &amp;&amp; gau --subs {{TARGET}} | anew urls.txt">$ katana -list live.txt -jc -silent | anew urls.txt &amp;&amp; gau --subs target.com | anew urls.txt</code>
+                  <button type="button" class="copy-step-btn js-copy-btn shrink-0 px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary"><span data-copy-label>Copy</span></button>
+                </div>
+              </div>
+
+              <!-- Step 06 -->
+              <div class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+                <label class="lg:col-span-3 flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" checked data-step="5" class="pipeline-checkbox js-step-toggle mt-1 rounded-xs bg-surface border-outline text-primary focus:ring-primary">
+                  <div>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase block">06 Scan</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Templates for the quick wins.</span>
+                  </div>
+                </label>
+                <div class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs">
+                  <code class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto" data-template="nuclei -l live.txt -s medium,high,critical -o findings.txt">$ nuclei -l live.txt -s medium,high,critical -o findings.txt</code>
+                  <button type="button" class="copy-step-btn js-copy-btn shrink-0 px-2.5 py-1 bg-surface-container-high border border-outline rounded-xs font-label text-label-sm text-on-surface uppercase hover:border-primary"><span data-copy-label>Copy</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: The Toolkit -->
+      <section id="toolkit" class="bg-surface-container-low">
+        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">/ ALL 100 TOOLS</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">THE TOOLKIT</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">Browse 100 recon tools across 16 stages. Filter by stage or search by name, command, or keyword.</p>
+            </div>
+
+            <div class="flex items-center gap-2 bg-surface border border-outline-variant px-3 py-2 rounded-xs w-full md:w-96">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">search</span>
+              <input id="toolkit-search" type="search" placeholder="Search tools, commands, or stages..." aria-label="Search tools" class="w-full bg-transparent border-0 p-0 font-label text-label-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+              <span id="visible-count-pill" data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">100 / 100</span>
+            </div>
+          </div>
+
+          <!-- Mobile stage chips -->
+          <div id="stage-chips" class="lg:hidden flex items-center gap-gutter-sm overflow-x-auto pb-gutter-sm mb-gutter-lg -mx-gutter-md px-gutter-md md:-mx-page-margin md:px-page-margin"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left: Stage rail -->
+            <aside class="hidden lg:flex lg:col-span-4 border border-outline-variant bg-surface rounded-xs flex-col sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+              <div class="px-gutter-lg py-gutter-md border-b border-outline-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">16 stages</span>
+              </div>
+              <div id="stage-rail" class="p-gutter-sm flex flex-col gap-1"></div>
+            </aside>
+
+            <!-- Right: tools -->
+            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <div class="border border-outline-variant bg-surface p-gutter-lg rounded-xs flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                <div class="min-w-0">
+                  <span id="stage-index-label" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">ALL STAGES</span>
+                  <h3 id="stage-title-label" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">All tools</h3>
+                  <p id="stage-desc-label" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Browse the full toolkit across all 16 recon stages.</p>
+                </div>
+                <span id="stage-count-badge" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant border border-outline-variant px-2.5 py-1 rounded-xs tabular-nums shrink-0">100 tools</span>
+              </div>
+
+              <div id="tool-cards-container" class="flex flex-col gap-gutter-lg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SECTION 4: GitHub Follow & Open Source Community -->
+      <section id="github" class="border-t border-outline-variant bg-surface">
+        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 border border-outline-variant bg-surface-container-low">
+            <div class="lg:col-span-7 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg border-b lg:border-b-0 lg:border-r border-outline-variant">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">OPEN SOURCE // GITHUB.COM/NETEUMBRA</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">FOLLOW ON GITHUB.</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                  Every script, recon wordlists, and updates to this field manual live in the open. Follow my GitHub profile to stay in the loop when new bug bounty tools, Linux hardening guides, and pipeline presets drop.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="https://github.com/neteumbra" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-primary text-on-primary border border-primary rounded-xs transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+                  </svg>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Follow @neteumbra</span>
+                </a>
+
+                <a href="https://github.com/neteumbra/recon-toolkit" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-surface-container text-on-surface border border-outline rounded-xs transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">star</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Star Repo</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-surface-container p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+                <div class="flex items-center gap-3">
+                  <img src="https://github.com/neteumbra.png" alt="neteumbra GitHub avatar" class="w-10 h-10 rounded-full border border-outline object-cover" loading="lazy">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">@neteumbra</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Security · GNU/Linux · Recon</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase border border-outline px-2 py-1 rounded-xs">ACTIVE</span>
+              </div>
+
+              <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-low divide-x divide-outline-variant">
+                <div class="p-gutter-md">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">24</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Repos</p>
+                </div>
+                <div class="p-gutter-md">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">78</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">OSS Tools</p>
+                </div>
+                <div class="p-gutter-md">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase">MIT</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">License</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">PRs &amp; tool suggestions welcome.</span>
+                <button type="button" id="reopen-github-modal-btn" class="font-label text-label-sm text-primary uppercase hover:underline">
+                  Open prompt
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-xl">
-      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
-        <div class="flex flex-col gap-gutter-xs">
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">recon is the bug.</span>
-          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
-            Built by <a class="text-on-surface underline hover:text-primary" href="https://github.com/neteumbra" target="_blank" rel="noopener">@neteumbra</a>. Agent-readable list: <a class="font-mono text-mono-sm text-primary underline hover:text-primary-container" href="llms.txt">llms.txt</a>.
-          </p>
+    <footer class="bg-surface border-t border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase">RECON IS THE BUG.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Built by <a href="https://github.com/neteumbra" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors duration-state-change">@neteumbra</a> · For authorized security testing only</span>
         </div>
-        <div class="flex items-center gap-gutter-xl flex-wrap">
-          <a href="https://github.com/neteumbra" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">GitHub</a>
-          <button type="button" id="open-follow-modal" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Follow</button>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#scope" class="font-label text-label-md text-on-surface-variant uppercase hover:text-primary">Scope</a>
+          <a href="#pipeline" class="font-label text-label-md text-on-surface-variant uppercase hover:text-primary">Pipeline</a>
+          <a href="#toolkit" class="font-label text-label-md text-on-surface-variant uppercase hover:text-primary">Toolkit</a>
+          <a href="#github" class="font-label text-label-md text-on-surface-variant uppercase hover:text-primary">GitHub</a>
         </div>
       </div>
     </footer>
+
   </div>
 
-
-  <!-- Follow modal -->
-  <div id="follow-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true">
-    <div id="follow-modal-backdrop" class="absolute inset-0 bg-surface-dim/80 backdrop-blur-sm"></div>
-    <div class="relative min-h-full flex items-center justify-center p-gutter-lg">
-      <div role="dialog" aria-modal="true" aria-labelledby="gh-modal-title" class="w-full max-w-md rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
-        <div class="flex items-center justify-between gap-gutter-md">
-          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container whitespace-nowrap">
-            <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm whitespace-nowrap">GitHub · Open Source</span>
-          </span>
-          <button type="button" id="close-follow-modal" aria-label="Close modal" class="inline-flex items-center justify-center p-gutter-sm rounded-md bg-surface-container-high text-on-surface-variant border border-outline-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
-          </button>
+    <!-- Startup Modal: Follow on GitHub -->
+  <div id="github-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="github-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-surface/85">
+    <div class="w-full max-w-lg border border-outline bg-surface-container-low rounded-xs">
+      <div class="px-gutter-lg py-3 bg-surface-container border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2">
+          <img src="https://github.com/neteumbra.png" alt="neteumbra avatar" class="w-7 h-7 rounded-full border border-outline-variant object-cover" loading="lazy">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">NETEUMBRA // GITHUB</span>
         </div>
+        <button type="button" id="close-github-modal" aria-label="Close modal" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 bg-surface-container-low text-on-surface border border-outline-variant rounded-xs transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
 
-        <div class="flex items-center gap-gutter-lg">
-          <a href="https://github.com/neteumbra" target="_blank" rel="noopener" class="shrink-0">
-            <img src="https://github.com/neteumbra.png" alt="neteumbra GitHub avatar" width="64" height="64" class="w-16 h-16 rounded-lg border border-outline-variant object-cover bg-surface-container-lowest">
-          </a>
-          <div class="flex flex-col gap-gutter-xs min-w-0">
-            <h2 id="gh-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Follow @neteumbra</h2>
-            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary truncate">github.com/neteumbra</p>
-          </div>
+      <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">OPEN FIELD MANUAL</span>
+          <h2 id="github-modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">
+            FOLLOW ME ON GITHUB.
+          </h2>
         </div>
-
-        <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
-          Follow on GitHub for recon pipelines, tooling drops, and field-manual updates.
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          If this 6-step recon pipeline and toolkit helps your workflow, you can follow <span class="text-on-surface font-semibold">@neteumbra</span> on GitHub for new scripts, Linux hardening notes, and updates.
         </p>
-
-        <div class="grid grid-cols-3 gap-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">100</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">tools</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-tertiary tabular-nums">78</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">open source</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums">71</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">commands</span>
+        <div class="bg-surface-container border border-outline-variant p-gutter-md rounded-xs">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">github.com/neteumbra</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Follow &amp; Star</span>
           </div>
         </div>
-
-        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
-          <a href="https://github.com/neteumbra" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change whitespace-nowrap">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Follow on GitHub</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-          </a>
-          <button type="button" id="dismiss-follow-modal" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change whitespace-nowrap">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Maybe later</span>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button type="button" id="dismiss-github-modal" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-2.5 bg-surface-container text-on-surface border border-outline rounded-xs transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Maybe later</span>
           </button>
+          <a href="https://github.com/neteumbra" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-primary text-on-primary border border-primary rounded-xs transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Go to GitHub</span>
+          </a>
         </div>
       </div>
     </div>
   </div>
-  <div id="toast" class="fixed left-1/2 bottom-6 -translate-x-1/2 translate-y-2 opacity-0 pointer-events-none z-50 px-gutter-lg py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-mono text-mono-sm shadow-lg transition-all duration-200" role="status" aria-live="polite"></div>
-  <script src="ascii-hero-data.js"></script>
+
+  <div id="toast" class="fixed left-1/2 bottom-6 -translate-x-1/2 translate-y-2 opacity-0 pointer-events-none z-50 px-gutter-lg py-gutter-sm rounded-xs bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm shadow-lg transition-all duration-200" role="status" aria-live="polite"></div>
+
+  <script>
+    // Procedural ASCII hero (from redesign)
+    (function () {
+      const canvas = document.getElementById('ascii-hero-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const chars = ' .:-=+*#%@01/\\[]{}<>';
+      let mode = 'wave';
+      let playing = true;
+      let t = 0;
+      let mouseX = -1;
+      let mouseY = -1;
+      const cellW = 14;
+      const cellH = 20;
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function drawAsciiFrame() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '13px "Spline Sans Mono", monospace';
+        ctx.textBaseline = 'top';
+        const cols = Math.ceil(w / cellW);
+        const rows = Math.ceil(h / cellH);
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const px = x * cellW;
+            const py = y * cellH;
+            let v = 0;
+            if (mode === 'wave') {
+              v = Math.sin(x * 0.14 + t) * Math.cos(y * 0.18 - t * 0.8) + Math.sin((x + y) * 0.09 - t * 1.1) * 0.6;
+              v = (v + 1.6) / 3.2;
+            } else if (mode === 'stream') {
+              const stream = Math.sin(x * 0.7 + Math.floor(t * 2 + x) * 0.3);
+              v = ((y * 0.15 - t * 1.8 + stream) % 1 + 1) % 1;
+            } else {
+              const dx = x - cols * 0.5;
+              const dy = (y - rows * 0.5) * 1.4;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              v = (Math.sin(dist * 0.35 - t * 2.2) + 1) * 0.5;
+            }
+            if (mouseX >= 0 && mouseY >= 0) {
+              const mdx = px - mouseX;
+              const mdy = py - mouseY;
+              const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+              if (mdist < 140) v = Math.min(1, v + (1 - mdist / 140) * 0.5);
+            }
+            const idx = Math.max(0, Math.min(chars.length - 1, Math.floor(v * (chars.length - 1))));
+            const ch = chars[idx];
+            if (ch !== ' ') {
+              const alpha = 0.08 + v * 0.25;
+              ctx.fillStyle = `rgba(233, 228, 212, ${alpha.toFixed(3)})`;
+              ctx.fillText(ch, px, py);
+            }
+          }
+        }
+      }
+      let lastTime = 0;
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function loop(now) {
+        if (playing && !prefersReduced) {
+          if (now - lastTime > 42) { t += 0.055; drawAsciiFrame(); lastTime = now; }
+          requestAnimationFrame(loop);
+        }
+      }
+      resizeCanvas(); drawAsciiFrame();
+      if (!prefersReduced) requestAnimationFrame(loop);
+      window.addEventListener('resize', () => { resizeCanvas(); drawAsciiFrame(); });
+      canvas.parentElement.addEventListener('mousemove', (e) => {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        mouseX = e.clientX - rect.left; mouseY = e.clientY - rect.top;
+        if (!playing || prefersReduced) drawAsciiFrame();
+      });
+      canvas.parentElement.addEventListener('mouseleave', () => { mouseX = -1; mouseY = -1; });
+      document.querySelectorAll('.ascii-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.getAttribute('data-ascii-mode');
+          document.querySelectorAll('.ascii-mode-btn').forEach((b) => { b.classList.remove('bg-primary', 'text-on-primary'); b.classList.add('text-on-surface-variant'); });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-surface-variant');
+          drawAsciiFrame();
+        });
+      });
+      const toggleBtn = document.getElementById('ascii-toggle-play');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          playing = !playing;
+          toggleBtn.textContent = playing ? 'Pause' : 'Resume';
+          if (playing && !prefersReduced) requestAnimationFrame(loop);
+        });
+      }
+    })();
+  </script>
   <script src="app.js"></script>
-</body>
-</html>
+</body></html>
