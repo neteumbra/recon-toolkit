@@ -625,7 +625,7 @@
 												data-design-text-token="label-sm"
 												class="font-label text-label-sm text-on-surface-variant uppercase"
 											>
-												Security · GNU/Linux · Recon
+												Bug Bounty Hunter · GNU/Linux · Recon
 											</p>
 										</div>
 									</div>
@@ -883,18 +883,25 @@
 							class="border border-outline-variant bg-surface-container-low rounded-xs overflow-hidden"
 						>
 							<div
-								class="px-gutter-lg py-3 bg-surface-container border-b border-outline-variant flex items-center justify-between"
+								class="px-gutter-lg py-3 bg-surface-container border-b border-outline-variant flex flex-wrap items-center justify-between gap-3"
 							>
-								<span
-									id="pipeline-path-label"
-									data-design-text-token="label-md"
-									class="font-label text-label-md text-on-surface-variant"
-									>$ ~/recon/target.com</span
-								>
+								<div class="flex items-center gap-3">
+									<div class="flex items-center gap-1.5">
+										<span class="w-2.5 h-2.5 rounded-full bg-[#5f5b57]"></span>
+										<span class="w-2.5 h-2.5 rounded-full bg-[#8a857d]"></span>
+										<span class="w-2.5 h-2.5 rounded-full bg-primary/70"></span>
+									</div>
+									<span
+										id="pipeline-path-label"
+										data-design-text-token="label-md"
+										class="font-label text-label-md text-on-surface-variant"
+										>$ ~/recon/target.com</span
+									>
+								</div>
 								<span
 									data-design-text-token="label-sm"
-									class="font-label text-label-sm text-on-surface-variant uppercase"
-									>Pipe outputs step-by-step</span
+									class="font-label text-label-sm text-primary/80 uppercase tracking-[0.08em]"
+									>6 steps · pipe outputs step-by-step</span
 								>
 							</div>
 
@@ -904,7 +911,7 @@
 							>
 								<!-- Step 01 -->
 								<div
-									class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center"
+									class="pipeline-step group p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center hover:bg-surface-container/40 transition-colors duration-150"
 								>
 									<label
 										class="lg:col-span-3 flex items-start gap-3 cursor-pointer"
@@ -930,7 +937,7 @@
 										</div>
 									</label>
 									<div
-										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs"
+										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-[#0a0a0c] border border-outline-variant px-gutter-md py-3 rounded-xs group-hover:border-outline transition-colors"
 									>
 										<code
 											class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto"
@@ -949,7 +956,7 @@
 
 								<!-- Step 02 -->
 								<div
-									class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center"
+									class="pipeline-step group p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center hover:bg-surface-container/40 transition-colors duration-150"
 								>
 									<label
 										class="lg:col-span-3 flex items-start gap-3 cursor-pointer"
@@ -974,7 +981,7 @@
 										</div>
 									</label>
 									<div
-										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs"
+										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-[#0a0a0c] border border-outline-variant px-gutter-md py-3 rounded-xs group-hover:border-outline transition-colors"
 									>
 										<code
 											class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto"
@@ -993,7 +1000,7 @@
 
 								<!-- Step 03 -->
 								<div
-									class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center"
+									class="pipeline-step group p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center hover:bg-surface-container/40 transition-colors duration-150"
 								>
 									<label
 										class="lg:col-span-3 flex items-start gap-3 cursor-pointer"
@@ -1019,7 +1026,7 @@
 										</div>
 									</label>
 									<div
-										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs"
+										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-[#0a0a0c] border border-outline-variant px-gutter-md py-3 rounded-xs group-hover:border-outline transition-colors"
 									>
 										<code
 											class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto"
@@ -1038,7 +1045,7 @@
 
 								<!-- Step 04 -->
 								<div
-									class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center"
+									class="pipeline-step group p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center hover:bg-surface-container/40 transition-colors duration-150"
 								>
 									<label
 										class="lg:col-span-3 flex items-start gap-3 cursor-pointer"
@@ -1064,7 +1071,7 @@
 										</div>
 									</label>
 									<div
-										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs"
+										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-[#0a0a0c] border border-outline-variant px-gutter-md py-3 rounded-xs group-hover:border-outline transition-colors"
 									>
 										<code
 											class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto"
@@ -1083,7 +1090,7 @@
 
 								<!-- Step 05 -->
 								<div
-									class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center"
+									class="pipeline-step group p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center hover:bg-surface-container/40 transition-colors duration-150"
 								>
 									<label
 										class="lg:col-span-3 flex items-start gap-3 cursor-pointer"
@@ -1109,7 +1116,7 @@
 										</div>
 									</label>
 									<div
-										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs"
+										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-[#0a0a0c] border border-outline-variant px-gutter-md py-3 rounded-xs group-hover:border-outline transition-colors"
 									>
 										<code
 											class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto"
@@ -1130,7 +1137,7 @@
 
 								<!-- Step 06 -->
 								<div
-									class="pipeline-step p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center"
+									class="pipeline-step group p-gutter-md md:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center hover:bg-surface-container/40 transition-colors duration-150"
 								>
 									<label
 										class="lg:col-span-3 flex items-start gap-3 cursor-pointer"
@@ -1156,7 +1163,7 @@
 										</div>
 									</label>
 									<div
-										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-surface border border-outline-variant px-gutter-md py-3 rounded-xs"
+										class="lg:col-span-9 flex items-center justify-between gap-gutter-md bg-[#0a0a0c] border border-outline-variant px-gutter-md py-3 rounded-xs group-hover:border-outline transition-colors"
 									>
 										<code
 											class="pipeline-cmd js-cmd-code font-label text-label-md text-on-surface overflow-x-auto"
@@ -1178,24 +1185,36 @@
 					</div>
 
 						<!-- Master Pipeline Command Preview (Live-built from checked steps above) -->
-						<div class="mt-gutter-lg border border-outline-variant bg-surface-container-low rounded-xs overflow-hidden">
-							<div class="px-gutter-lg py-gutter-md bg-surface-container border-b border-outline-variant flex flex-wrap items-center justify-between gap-2">
+						<div class="mt-gutter-lg border border-outline-variant bg-surface rounded-xs overflow-hidden shadow-[0_0_0_1px_rgba(233,228,212,0.04)]">
+							<div class="px-gutter-lg py-3 bg-surface-container border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
 								<div class="flex items-center gap-gutter-sm">
+									<div class="flex items-center gap-1.5 mr-2">
+										<span class="w-2.5 h-2.5 rounded-full bg-[#5f5b57]"></span>
+										<span class="w-2.5 h-2.5 rounded-full bg-[#8a857d]"></span>
+										<span class="w-2.5 h-2.5 rounded-full bg-primary/70"></span>
+									</div>
 									<span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">terminal</span>
-									<span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Active 6-step chain preview · Master command</span>
+									<span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase tracking-[0.08em]">Master chain</span>
+									<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase hidden sm:inline">/ live preview</span>
 								</div>
 								<div class="flex items-center gap-gutter-sm">
 									<span id="hero-chain-count" data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tabular-nums">0 / 6 enabled</span>
-									<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary bg-primary px-2 py-0.5 rounded-xs uppercase">live target</span>
+									<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase border border-outline-variant px-2 py-0.5 rounded-xs">auto-synced</span>
 								</div>
 							</div>
 
-							<div class="p-gutter-lg flex flex-col gap-gutter-md">
-								<pre id="hero-chain-preview" class="p-gutter-md bg-surface border border-outline-variant rounded-xs font-label text-label-md text-on-surface leading-relaxed overflow-x-auto whitespace-pre-wrap"># Select at least one pipeline step below</pre>
+							<div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md bg-[linear-gradient(180deg,rgba(233,228,212,0.02),transparent)]">
+								<div class="flex items-center justify-between gap-gutter-sm">
+									<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">~/recon/target.com · bash</span>
+									<span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">ready to paste</span>
+								</div>
+								<pre id="hero-chain-preview" class="p-gutter-lg bg-surface-container-low border border-outline-variant rounded-xs font-label text-label-md text-primary/90 leading-7 overflow-x-auto whitespace-pre-wrap min-h-[140px]"># Select at least one pipeline step below</pre>
 
-								<div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs border-t border-outline-variant">
-									<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Toggle steps or edit the target domain above to build and copy your full bug bounty command.</span>
-									<button type="button" id="copy-chain-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 bg-primary text-on-primary border border-primary rounded-xs transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+								<div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+									<p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant max-w-prose">
+										Toggle steps above or change the target — the chain rebuilds itself.
+									</p>
+									<button type="button" id="copy-chain-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 bg-primary text-on-primary border border-primary rounded-xs transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
 										<span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
 										<span id="copy-chain-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Copy master chain</span>
 									</button>
