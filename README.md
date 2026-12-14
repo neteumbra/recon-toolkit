@@ -1,30 +1,48 @@
-# Recon is the bug — bug bounty recon toolkit
+# Recon is the Bug
 
-Static, self-contained page that collects **100 bug bounty recon tools** in the order you actually use them — from an org name to a list of findings.
+<p align="center">
+  <strong>Visit the live page:</strong> <a href="https://neteumbra.github.io/recon-toolkit/">https://neteumbra.github.io/recon-toolkit/</a>
+</p>
 
-- 100 tools · 16 stages · 71 commands · 78 open source
-- 6-step pipeline (scope → subdomains → resolve → probe → crawl → scan)
-- Copy-ready commands, stage filter + search, live target substitution
-- Dark recon UI (Tailwind CDN + Google Fonts), no build step
+A focused, practical recon field manual for bug bounty hunters: **100 tools**, **16 stages**, and a **6-step pipeline** from scope to prioritized findings. Built for authorized security testing only.
 
-Field manual checked 8 Dec 2026.
+<p align="center">
+  <img src="screenshot.png" alt="Recon is the Bug — screenshot" width="100%">
+</p>
 
-## Use
+## What’s inside
 
-Open `index.html` in a browser. No build.
+- **Interactive 6-step pipeline** — scope → subdomains → resolve → probe → crawl → scan, with copyable commands and target sync.
+- **100-tool toolkit** — searchable and filterable by stage, with commands and links.
+- **Single-page, no build step** — static HTML/CSS/JS you can open locally or host anywhere.
 
-```sh
-xdg-open index.html
+## Use it
+
+Open the live site above, or run locally:
+
+```bash
+git clone https://github.com/neteumbra/recon-toolkit.git
+cd recon-toolkit
+# Open index.html in your browser, or serve it:
+python3 -m http.server 8080
 ```
 
-> Note: the page loads Tailwind CDN, Google Fonts and Material Symbols from the web for styling. The content and interactions work from the local files.
+Then visit `http://localhost:8080`.
 
-## Notes
+## Support
 
-- `target.com` is a placeholder. Only test assets listed in a program's written scope.
-- Stars and last-commit dates were read from GitHub on 8 Dec 2026; they change.
-- Agent-readable summary: [`llms.txt`](llms.txt).
+If this toolkit helps you, consider supporting the project:
+
+<p align="center">
+  <a href="https://ko-fi.com/neteumbra"><img src="assets/kofi/support_me_on_kofi_beige.png" alt="Support me on Ko-fi"></a>
+</p>
+
+- **Ko-fi:** [ko-fi.com/neteumbra](https://ko-fi.com/neteumbra)
+
+## Disclaimer
+
+For **authorized security testing only**. Always follow program policies, respect scope and rate limits, and never test systems without explicit permission. Tool metadata can change over time.
 
 ## License
 
-This repo packages the content as a static reference page.
+MIT (see repository).
